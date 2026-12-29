@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCSE Music Appraising Revision</title>
+<meta name="claude:search" content="Eduqas GCSE Music Component 3 appraising revision: Badinerie, Africa, areas of study, notation, quizzes">
+<style>
+:root{
+ --bg:#F4F2ED; --surface:#FFFFFF; --soft:#FAF8F4; --line:#E3DFD7; --line2:#D2CDC3;
+ --ink:#2D2B28; --muted:#6B675F; --faint:#9A958C;
+ --sage:#6E8B78; --sage-d:#4F6B59; --sage-soft:#E8EEE9;
+ --clay:#B07A63; --clay-soft:#F5EAE4;
+ --sand:#EFE9DE;
+ --r:10px; --fs:17px;
+}
+body.large{--fs:19.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;font-size:var(--fs);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:normal;line-height:1.25;margin:0 0 .5em}
+h1{font-size:1.7em} h2{font-size:1.35em} h3{font-size:1.1em}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(244,242,237,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;padding:10px 20px 12px}
+.top-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:1.05em;margin-right:auto;background:none;border:0;padding:0}
+.tbtn{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82em;color:var(--muted)}
+.tbtn:hover{border-color:var(--line2);color:var(--ink)}
+.tbtn.on{background:var(--sage-soft);border-color:var(--sage);color:var(--sage-d)}
+.pbar-wrap{margin-top:9px;display:flex;align-items:center;gap:12px}
+.pbar{flex:1;height:10px;background:var(--sand);border-radius:999px;overflow:hidden}
+.pbar>i{display:block;height:100%;width:0;background:var(--sage);border-radius:999px;transition:width .5s ease}
+.plabel{font-size:.8em;color:var(--muted);white-space:nowrap;min-width:150px;text-align:right}
+
+main{max-width:960px;margin:0 auto;padding:26px 20px 80px}
+.crumb{background:none;border:0;color:var(--muted);padding:0;margin-bottom:14px;font-size:.88em}
+.crumb:hover{color:var(--ink)}
+.lead{color:var(--muted);max-width:44em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:14px}
+.soft{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{display:block;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;transition:border-color .15s}
+.tile:hover{border-color:var(--line2)}
+.tile .t{font-family:Georgia,serif;font-size:1.08em;margin-bottom:2px}
+.tile .s{font-size:.85em;color:var(--muted);margin-bottom:10px}
+.mini{height:6px;background:var(--sand);border-radius:999px;overflow:hidden}
+.mini>i{display:block;height:100%;background:var(--sage)}
+.mini-l{font-size:.75em;color:var(--faint);margin-top:4px}
+.tick{color:var(--sage-d);font-size:.85em}
+.step-n{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--sand);text-align:center;font-size:.78em;line-height:24px;margin-right:8px;color:var(--muted)}
+
+.btn{background:var(--sage);color:#fff;border:0;border-radius:8px;padding:9px 18px}
+.btn:hover{background:var(--sage-d)}
+.btn2{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:8px 16px}
+.btn2:hover{background:var(--soft)}
+.btn:disabled,.btn2:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.right{margin-left:auto}
+
+/* poem view */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.tab{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.88em}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.seen:not(.on){border-color:var(--sage);color:var(--sage-d)}
+.q{font-family:Georgia,serif;font-style:italic}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item:first-child{border-top:0;padding-top:0}
+.lab{font-size:.76em;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.tag{display:inline-block;font-size:.78em;background:var(--sand);border-radius:4px;padding:1px 7px;margin-right:6px;color:var(--muted)}
+.core{border-left:3px solid var(--sage);padding:2px 0 2px 14px;color:var(--muted);margin:6px 0 16px}
+
+/* quiz */
+.qwrap{max-width:720px}
+.qcount{font-size:.82em;color:var(--muted);margin-bottom:8px}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+.opt:hover:not(:disabled){border-color:var(--line2);background:var(--soft)}
+.opt.ok{border-color:var(--sage);background:var(--sage-soft)}
+.opt.no{border-color:var(--clay);background:var(--clay-soft)}
+.opt:disabled{cursor:default}
+.fb{border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95em}
+.fb.ok{background:var(--sage-soft);color:var(--sage-d)}
+.fb.no{background:var(--clay-soft);color:#7d4d3a}
+.fb.info{background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+input.tx{font:inherit;padding:9px 12px;border:1px solid var(--line2);border-radius:8px;width:100%;max-width:380px;background:#fff}
+textarea{font:inherit;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;width:100%;min-height:90px;background:#fff;resize:vertical}
+input.tx.ok{border-color:var(--sage);background:var(--sage-soft)}
+input.tx.no{border-color:var(--clay)}
+.gapline{font-family:Georgia,serif;font-size:1.12em;line-height:2}
+.gapline input{font:inherit;font-size:.95em;width:150px;padding:2px 8px;border:0;border-bottom:2px solid var(--line2);background:transparent;border-radius:0}
+.gapline input.ok{border-color:var(--sage);color:var(--sage-d)}
+.gapline input.no{border-color:var(--clay)}
+select.gs{font:inherit;font-size:.92em;padding:2px 6px;border:1px solid var(--line2);border-radius:6px;background:#fff;margin:2px 0}
+select.gs.ok{border-color:var(--sage);background:var(--sage-soft)}
+select.gs.no{border-color:var(--clay);background:var(--clay-soft)}
+.para{line-height:2.05}
+
+/* flashcards */
+.fc{perspective:1200px;max-width:640px;margin:8px 0 16px;cursor:pointer}
+.fc-in{position:relative;min-height:230px;transition:transform .45s ease;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;justify-content:center}
+.fc-back{transform:rotateY(180deg);background:var(--soft)}
+.fc-face .big{font-family:Georgia,serif;font-size:1.22em}
+.fc-hint{font-size:.78em;color:var(--faint);margin-top:14px}
+
+/* matching */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;max-width:860px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mi{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.93em;min-height:48px}
+.mi:hover:not(:disabled){border-color:var(--line2)}
+.mi.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.mi.ok{border-color:var(--sage);background:var(--sage-soft);color:var(--sage-d)}
+.mi.no{border-color:var(--clay);background:var(--clay-soft)}
+.mi:disabled{cursor:default}
+@media (max-width:620px){.mgrid{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:.84em;padding:8px}}
+
+/* essay */
+.hl-cmp{background:#E5ECF1;border-radius:3px}
+.hl-q{background:#F1EAD8;border-radius:3px}
+.hl-m{background:#E8EEE9;border-radius:3px}
+.model p{margin-bottom:1em}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.chk:first-child{border-top:0}
+.chk input{margin-top:6px;width:18px;height:18px;accent-color:var(--sage)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.85em;color:var(--muted);margin-bottom:4px}
+.timer{font-variant-numeric:tabular-nums}
+.quiet{color:var(--muted);font-size:.9em}
+.end{text-align:center;padding:30px 20px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--sand)}
+.dots i.d{background:var(--sage)}
+.dots i.c{background:var(--ink)}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:.35em}
+.foot{font-size:.78em;color:var(--faint);margin-top:40px}
+@media print{.top{position:static}}
+
+/* writer's intent and model highlights */
+.intent{background:#F7F0E2;border-left:3px solid #C49A55;border-radius:6px;padding:10px 14px;margin:10px 0}
+.intent .lab{color:#9A7434}
+.hl-i{background:#F7EBD3;border-radius:3px}
+.hl-x{background:#E5ECF1;border-radius:3px}
+
+/* music additions */
+.tw{overflow-x:auto;margin:8px 0 12px}
+table.nt{border-collapse:collapse;width:100%;font-size:.93em}
+table.nt th{text-align:left;font-weight:600;color:var(--muted);font-size:.85em;border-bottom:1px solid var(--line2);padding:6px 10px 6px 0}
+table.nt td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top}
+table.nt td:first-child{white-space:nowrap;font-weight:500}
+.nota{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0 4px;overflow-x:auto}
+.nota svg{display:block;max-width:100%;height:auto}
+.nota.sm svg{width:auto;max-height:90px}
+.extract{background:#EEF2F5;border-left:3px solid #8FA3B3;border-radius:6px;padding:10px 14px;margin:0 0 10px;font-size:.95em}
+.opt.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.btn2.on{background:var(--sage-soft);border-color:var(--sage);color:var(--sage-d)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat .n{font-family:Georgia,serif;font-size:2em;line-height:1.1}
+.stat .l{font-size:.85em;color:var(--muted);margin-top:4px}
+.prow{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.prow:first-child{border-top:0}
+.prow .pn{flex:0 0 220px}
+.prow .pb{flex:1;min-width:160px}
+.fc:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:12px}
+@media (max-width:620px){.prow .pn{flex-basis:100%}}
+table.nt td:nth-child(4){white-space:nowrap}
+
+:root{color-scheme:light}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+ <div class="top-row">
+  <button class="brand" id="home" title="Home"></button>
+  <button class="tbtn" id="prog">Progress</button>
+  <button class="tbtn" id="large" title="Larger text">Larger text</button>
+ </div>
+ <div class="pbar-wrap"><div class="pbar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div><div class="plabel" id="plabel"></div></div>
+</div></header>
+<main id="main"></main>
+<script>
+/* ===== Areas, revision notes and flashcards ===== */
+const AREAS=[
+ {id:"a1",short:"AoS1",title:"Forms and Devices",sub:"Area of Study 1: periods, forms, devices, chords and cadences"},
+ {id:"bach",short:"Set work",title:"Bach: Badinerie",sub:"Prepared extract for Area of Study 1 (Question 1)"},
+ {id:"a2",short:"AoS2",title:"Music for Ensemble",sub:"Area of Study 2: texture, chamber music, jazz and blues, musical theatre"},
+ {id:"a3",short:"AoS3",title:"Film Music",sub:"Area of Study 3: instruments, techniques, leitmotifs, mood"},
+ {id:"a4",short:"AoS4",title:"Popular Music",sub:"Area of Study 4: genres, instruments, technology, song structure"},
+ {id:"toto",short:"Set work",title:"Toto: Africa",sub:"Prepared extract for Area of Study 4 (Question 7)"},
+ {id:"el",short:"Elements",title:"Elements and Notation",sub:"Melody, rhythm, dynamics, harmony, texture, reading music"},
+ {id:"ex",short:"Exam",title:"Exam Technique",sub:"How Component 3 works and how to pick up marks"}
+];
+
+/* NOTES[area] = [{id, title, blocks:[{h,t} or {list:[..]} or {table:[[..]]} or {tip}]}] */
+const NOTES={
+a1:[
+ {id:"periods",title:"Baroque, Classical and Romantic",blocks:[
+  {h:"Baroque (1600 to 1750)",list:["Harpsichord, often as part of the basso continuo (a bass instrument plus a chord instrument)","Ornaments such as trills","Terraced dynamics: sudden changes between loud and soft, not gradual","Small orchestra, mostly strings plus some wind","Types of piece: suite, sonata, oratorio, chorale, trio sonata","Composers: Bach, Handel, Vivaldi"]},
+  {h:"Classical (1750 to 1810)",list:["Slightly larger orchestra; the piano is introduced","Alberti bass accompaniment","Balanced, regular phrases (often four bars)","String quartets, symphonies, solo sonatas, solo concertos","Composers: Haydn, Mozart, Beethoven"]},
+  {h:"Romantic (1810 to 1910)",list:["Lyrical, expressive melodies","Often a large orchestra and a wider range of dynamics (Romantic chamber music and piano pieces use small forces)","Richer harmonies with chromatic chords","Programme music (music that tells a story or paints a picture), opera, symphony","Rubato: the performer stretches the time for expression","Composers: Tchaikovsky, Grieg, Schumann, Dvořák, Brahms, Verdi, Wagner"]},
+  {t:"These are typical features of each period, not fixed rules. Use them as evidence, and back up a judgement with more than one feature."},
+  {tip:"In the exam you may be asked to name the period of an unfamiliar extract and give two reasons. Harpsichord plus ornaments points to Baroque; a song-like melody with rich, chromatic harmony and rubato points to Romantic."}
+ ]},
+ {id:"forms",title:"Musical forms",blocks:[
+  {table:[["Form","Pattern","What to listen for"],["Binary","AB","Two sections. A usually ends in a related key (dominant or relative minor); B returns to the tonic. Each section is often repeated (AABB)."],["Ternary","ABA","B gives contrast (new tune, key change). A returns, exactly or slightly changed."],["Rondo","ABACA","The A theme keeps returning between contrasting sections called episodes, which bring new ideas and keys."],["Minuet and Trio","Minuet (AB) Trio (CD) Minuet (AB)","A graceful dance in triple time, often the 3rd movement of a Classical symphony. The minuet returns at the end without repeats."],["Theme and variations","A A1 A2 A3","The theme is repeated and changed each time (rhythm, harmony, key, instruments)."],["Strophic","AAA","Every verse of a song uses the same music."]]},
+  {tip:"Minuet and trio is a form in its own right. The minuet and the trio are each in binary form, and the whole thing is ternary (minuet, trio, minuet)."}
+ ]},
+ {id:"devices",title:"Musical devices",blocks:[
+  {table:[["Device","Meaning"],["Repetition","A musical idea is repeated exactly."],["Contrast","New material that is different from what came before."],["Imitation","An idea is copied in another part."],["Sequence","An idea is repeated in the same part at a higher or lower pitch."],["Ostinato","A short pattern repeated many times."],["Drone","A long held or constantly repeated note (or notes)."],["Pedal","A long note, usually in the bass, held while the harmony changes above it."],["Canon","The same melody starts in different parts at different times and overlaps."],["Anacrusis","An up-beat or pick-up before the first strong beat."],["Dotted rhythms","Rhythms using dotted notes, giving a jagged or bouncy effect."],["Syncopation","Accents off the beat."],["Conjunct","Moving by step."],["Disjunct","Moving by leap."],["Ornamentation","Decorating a note, for example with a trill (fast alternation of two notes)."],["Broken chord / arpeggio","The notes of a chord played one after another."],["Alberti bass","A broken-chord accompaniment, low, high, middle, high (root, 5th, 3rd, 5th). Common in the Classical era."],["Regular phrasing","Balanced phrases of equal length, such as four-bar phrases."],["Melodic and rhythmic motifs","Short, recognisable ideas that are developed."]]}
+ ]},
+ {id:"chords",title:"Scales, chords and cadences",blocks:[
+  {t:"A chord is two or more notes played together. A triad has three notes. A chord sequence (or progression) is a series of chords. Diatonic harmony is based on the notes and chords belonging to the key. A diatonic piece can still include the occasional chromatic note or chord."},
+  {table:[["Degree","Name","Chord in C major"],["I","Tonic","C"],["ii","Supertonic","Dm"],["iii","Mediant","Em"],["IV","Subdominant","F"],["V","Dominant","G (G7 with an added 7th)"],["vi","Submediant","Am"],["vii","Leading note","B diminished"]]},
+  {t:"Primary chords: I, IV and V (major in a major key). Secondary chords: ii, iii and vi (minor in a major key). Roman numerals use capitals for major chords and lower case for minor chords."},
+  {table:[["Cadence","Chords","Sound"],["Perfect","V to I","Finished: a musical full stop"],["Plagal","IV to I","Finished but softer: the ‘Amen’ cadence"],["Imperfect","I, ii or vi to V","Unfinished: a musical comma"],["Interrupted","V to vi","A surprise: you expect I but hear vi"]]},
+  {h:"Modulation",t:"Modulation means changing key. Common modulations are to the dominant (the key built on note 5, for example C major to G major) and to the relative major or minor (same key signature, for example C major and A minor). The specification names these two, but other key changes can happen too, as in section B of Badinerie."}
+ ]}
+],
+bach:[
+ {id:"bctx",title:"Background and instrumentation",blocks:[
+  {list:["Composer: Johann Sebastian Bach (1685 to 1750), one of the main composers of the Baroque era","Badinerie is the last of seven movements of Orchestral Suite No. 2 in B minor (BWV 1067)","Composed between 1738 and 1739, according to your revision sheet","A suite is a set of dance-style movements; ‘badinerie’ suggests something light-hearted and playful"]},
+  {h:"Instrumentation",t:"Flute, string orchestra and harpsichord. The score has five parts: flute, violin 1, violin 2, viola and cello. The harpsichord player reads from the cello line, playing the bass notes with the left hand and filling in chords with the right hand. Cello plus harpsichord together form the basso continuo."},
+  {tip:"The flute is the soloist. Mentioning the basso continuo, and explaining what it is, shows Baroque knowledge."}
+ ]},
+ {id:"bstruct",title:"Structure and tonality",blocks:[
+  {table:[["Section","Bars","Keys"],["A (repeated)","16 bars","Starts in B minor (tonic), passes through A major, ends in F sharp minor (dominant minor)"],["B (repeated)","24 bars","Starts in F sharp minor, passes through E minor, D major, G major and D major, ends back in B minor"]]},
+  {t:"Binary form (AB) with each section repeated: AABB. Section B is longer than A. Both sections end with a perfect cadence."},
+  {h:"What ‘dominant minor’ means here",t:"The dominant is the 5th note of the scale. In B minor that note is F sharp. F sharp minor is the minor key built on the dominant note, so it is called the dominant minor key. This is different from the dominant chord: in B minor the dominant chord used in cadences is usually F sharp major (with an A sharp leading note to B), and the V7 chords in Badinerie are dominant chords of this kind."},
+  {tip:"Learn the pattern: A goes from tonic to dominant (minor); B travels through several keys and returns home to the tonic."}
+ ]},
+ {id:"bmel",title:"Melody, rhythm, metre and tempo",blocks:[
+  {list:["The movement is built on two short motifs, X and Y","Both motifs begin with an anacrusis","Motif X is entirely disjunct (leaps); motif Y mixes disjunct and conjunct movement","Ornaments of the period: trills and appoggiaturas (a leaning note that clashes then resolves)","Sequences are used to extend ideas","Simple duple time: 2/4, two crotchet beats in a bar","Ostinato rhythms built from almost constant quavers and semiquavers","Tempo: Allegro (quick and lively), although no tempo is marked on the score"]}
+ ]},
+ {id:"btex",title:"Texture, harmony and dynamics",blocks:[
+  {h:"Texture",t:"Homophonic: melody and accompaniment. The flute and cello carry the main material, with violin 1 joining in at times. Violin 2 and viola fill in the harmony with less busy lines."},
+  {h:"Harmony",t:"Diatonic, with a mixture of root position and inverted chords. Uses dominant 7th (V7) chords and a Neapolitan sixth chord. Imperfect and perfect cadences appear throughout; both sections end with a perfect cadence."},
+  {h:"Neapolitan sixth (set work term)",t:"A Neapolitan sixth is usually a major chord built on the flattened second degree of the scale, most often used in first inversion. In B minor it is a C major chord with E in the bass. You need this term for Badinerie; it is not a general requirement for the unfamiliar listening questions."},
+  {h:"Dynamics",t:"No dynamics are marked in the score, but the piece is commonly performed at a forte dynamic. Some performances include terraced dynamic contrasts (sudden changes between loud and soft), a Baroque feature."}
+ ]}
+ ,{id:"bterms",title:"Terms used in the set works",blocks:[
+  {table:[["Term","Meaning","Where it matters"],["Binary form","Two sections, A and B, each usually repeated (AABB)","Badinerie"],["Modulation","Changing key","Badinerie moves through several keys"],["Tonic","The home key or note","B minor in Badinerie"],["Dominant minor","The minor key built on the 5th note of the scale","F sharp minor at the end of section A"],["Dominant 7th (V7)","Chord V with an added 7th, pulling strongly to I","Cadences in Badinerie"],["Neapolitan sixth","A major chord on the flattened 2nd degree, usually in first inversion","Badinerie (set work knowledge)"],["Anacrusis","An up-beat before the first strong beat","Both Badinerie motifs"],["Appoggiatura","A leaning note that clashes with the harmony, then resolves by step","Badinerie ornaments"],["Basso continuo","A bass instrument plus a chord instrument","Cello and harpsichord in Badinerie"],["Harmonic rhythm","How often the chords change","Africa: mostly once per bar"],["Pentatonic scale","A scale of five different notes within an octave","Riff b in Africa"],["Syncopation","Accents off the beat","The riffs in Africa"]]}
+ ]}
+],
+a2:[
+ {id:"tex",title:"Musical textures",blocks:[
+  {table:[["Texture","Meaning"],["Monophonic","A single melodic line, with no accompaniment."],["Homophonic","Parts move together in chords, or a melody with chordal accompaniment."],["Polyphonic","Several independent melodic lines at once (also called contrapuntal)."],["Melody and accompaniment","A tune with an accompaniment, such as chords."],["Unison","All parts play or sing the same notes at the same time."],["Chordal","The music moves in chords, like a hymn or chorale."],["Layered","Parts are added one on top of another."],["Descant","A decorative, higher-pitched line above the melody."],["Countermelody","A new melody played at the same time as the main theme."],["Round","A short vocal canon, such as ‘London’s Burning’."],["Canon","The same melody starts in different parts at different times and overlaps."],["Drone","Long held notes."],["2, 3 or 4 part texture","Two, three or four different lines."]]},
+  {tip:"When describing texture, do more than name it. Say which instrument plays what: ‘the violins play the melody while the flute plays a descant’."}
+ ]},
+ {id:"chamber",title:"Chamber music",blocks:[
+  {t:"Chamber music is music for a small ensemble, first played in a room (chamber) in someone’s home."},
+  {list:["Baroque: the trio sonata had one or two soloists plus basso continuo (a low instrument such as cello playing the bass line, with a chord instrument such as harpsichord)","Classical: the string quartet (two violins, viola, cello) was popular, usually in four movements with the first in sonata form","Romantic: more varied groups (for example piano quintet, horn trio), performed in larger concert halls as well as small rooms","A sonata is a piece for one instrument, or one instrument with piano"]},
+  {table:[["Name","Performers"],["Duet","2"],["Trio","3"],["Quartet","4"],["Quintet","5"],["Sextet","6"],["Septet","7"],["Octet","8"]]}
+ ]},
+ {id:"jazz",title:"Jazz and blues",blocks:[
+  {table:[["Term","Meaning"],["Scat","Vocal improvisation using wordless or nonsense syllables."],["Improvisation","Music made up on the spot."],["Blue notes","Flattened 3rd, 5th and 7th notes of the scale."],["Syncopation","Off-beat accents."],["Call and response","A phrase played or sung by a leader and answered by others."],["Walking bass","A bass line that moves up and down a scale or arpeggio, usually in steady crotchets."],["Swing","A jazzy rhythm with a lilting triplet or dotted feel."]]},
+  {h:"Jazz groups",t:"The rhythm section is drums, bass (bass guitar or double bass) and piano or guitar. A horn section may add trumpet, trombone and saxophone. A jazz or blues trio often uses piano, bass and drums."},
+  {h:"Twelve-bar blues",t:"A twelve-bar chord pattern using chords I, IV and V:"},
+  {table:[["Bars 1 to 4","I","I","I","I"],["Bars 5 to 8","IV","IV","I","I"],["Bars 9 to 12","V","IV","I","I (or V)"],["In C major","C C C C","F F C C","G F C C/G",""]]}
+ ]},
+ {id:"theatre",title:"Musical theatre",blocks:[
+  {table:[["Term","Meaning"],["Solo","A song for one singer."],["Duet","A song for two singers."],["Trio","A song for three singers."],["Ensemble","A song for a small group."],["Chorus","A large group, usually the full cast."],["Recitative","A vocal style that copies the rhythms and accents of speech."],["Overture","An orchestral introduction to the show, usually using tunes from the show."],["Underscore","Music played under spoken dialogue."]]},
+  {t:"The pit orchestra or band may use strings, woodwind (sometimes called reeds), brass, percussion and keyboards or synthesisers, or a rock or pop band, depending on the show."}
+ ]},
+ {id:"voices",title:"Voices and groupings",blocks:[
+  {table:[["Voice","Range"],["Soprano","Highest female voice"],["Alto","Lower female voice"],["Tenor","Higher male voice"],["Bass","Lowest male voice"]]},
+  {list:["Vocal ensembles may include solos, duets, trios and backing vocals","A cappella: voices without instrumental accompaniment","String quartet: violin 1, violin 2, viola, cello","Basso continuo: a bass instrument plus a chord instrument (Baroque)","Rhythm section: drums, bass, piano or guitar"]}
+ ]}
+],
+a3:[
+ {id:"fbasics",title:"How film music works",blocks:[
+  {t:"Some soundtracks use specially composed scores for orchestra (for example by John Williams or Ennio Morricone) or songs written for the film (for example Disney films). Others use existing music, such as pop songs from the time and place the film is set."},
+  {t:"Film composers use the musical elements (tempo, texture, dynamics, timbre, tonality, rhythm, melody, harmony) to create mood and atmosphere, help tell the story and support the action. They often use contrast, such as moving from high to low pitch."},
+  {h:"Examples",list:["Sad, reflective scene: slow tempo, minor key, soft dynamics, legato, homophonic texture, long sustained notes, conjunct melody","Car chase in a thriller: fast tempo, busy polyphonic texture, dissonant chords, loud dynamics, syncopated rhythms, disjunct melody, short riffs","Superhero saves the day: major key, brass fanfares, loud dynamics, accents, intervals of 4ths and 5ths"]}
+ ]},
+ {id:"finst",title:"Orchestral instruments",blocks:[
+  {table:[["Family","Instruments"],["Strings","Violin, viola, cello, double bass, harp"],["Woodwind","Flute, clarinet, oboe, bassoon, saxophone"],["Brass","Trumpet, trombone, French horn, tuba"],["Percussion (untuned)","Bass drum, snare drum, triangle, cymbal, drum kit"],["Percussion (tuned)","Timpani, glockenspiel, xylophone"],["Keyboards","Piano, electronic keyboard, harpsichord, organ, synthesiser"],["Other","Electric guitar, bass guitar, classical guitar, traditional world instruments"]]},
+  {tip:"The saxophone is made of brass but belongs to the woodwind family because it uses a reed."}
+ ]},
+ {id:"ftech",title:"Performance techniques",blocks:[
+  {table:[["Technique","Meaning"],["Pizzicato","Plucking the strings."],["Arco","Using the bow on a string instrument."],["Divisi","A section splits to play two parts from the same line."],["Double stopping","Playing two strings at the same time."],["Tremolo","A trembling effect: moving rapidly on one note or between two notes."],["Tongued","Woodwind or brass notes separated with the tongue."],["Slurred","Notes played smoothly in one breath or bow."],["Muted","Using a mute to soften or change the sound (brass or strings)."],["Drum roll","Rapid strokes on a drum."],["Glissando","A rapid slide over the notes."],["Trill","Alternating rapidly between two neighbouring notes."],["Vibrato","Making the pitch wobble slightly for expression."]]}
+ ]},
+ {id:"fmotif",title:"Themes, motifs and leitmotifs",blocks:[
+  {table:[["Term","Meaning"],["Theme","The main tune."],["Motif","A short musical idea (melodic or rhythmic)."],["Leitmotif","A recurring idea linked to a character, object or place, such as Darth Vader’s theme in Star Wars."],["Thematic transformation","Changing a leitmotif (key, tempo, instruments, rhythm) to show how a character or situation changes."],["Fanfare","A short tune, often for brass, based on the notes of a chord, announcing someone or something important."],["Underscoring","Music played underneath dialogue."],["Pedal note","A long, sustained note, usually low."],["Ostinato / riff","A short repeated pattern."],["Scalic / triadic","A melody that follows a scale / moves around the notes of a triad."]]}
+ ]},
+ {id:"fmood",title:"Creating mood, tension and atmosphere",blocks:[
+  {table:[["Element","Calm or happy","Tense or scary"],["Harmony","Consonant (sounds good together)","Dissonant (clashing), chromatic"],["Tonality","Major","Minor, or no clear key"],["Pitch","Middle range","Extremes: low rumbling or high piercing"],["Intervals","Rising perfect 4th sounds heroic","Semitone can sound menacing"],["Dynamics","Steady","Sudden changes, crescendo, sforzando"],["Rhythm and tempo","Regular","Ostinato, syncopation, accelerando"]]},
+  {h:"Minimalism",t:"A style using short phrases repeated many times, changing gradually over time. Film composers use minimalist techniques such as layered ostinatos and phasing to build tension."},
+  {h:"Technology",t:"Synthesisers, samples and effects can add new sonorities to an orchestral score."}
+ ]}
+],
+a4:[
+ {id:"genres",title:"Popular music genres",blocks:[
+  {t:"Popular music includes pop, rock, rap, hip hop, reggae, soul, ska, heavy metal, R&B, country, rock and roll and ballads."},
+  {h:"Fusion",t:"Two different styles mixed together, such as rap metal, folk rock or jazz fusion (jazz and pop), or popular music combined with world or classical styles."},
+  {h:"Bhangra",list:["Punjabi dance music fused with pop","A strong four-beat pulse, often with triplet subdivisions (the specification describes each crotchet beat divided into three) and characteristic patterns","The chaal rhythm, played on the dhol drum","Fast tempo, dance rhythms, riffs and sampled bass lines","Vocal melodies with a small range that often fall at the end of a phrase, with ornaments","Shouts of ‘Hoi!’","Indian instruments such as sitar, tumbi and sarangi, mixed with pop instruments and technology"]}
+ ]},
+ {id:"pinst",title:"Instruments and vocal techniques",blocks:[
+  {list:["Lead guitar: melody, solos, riffs","Rhythm guitar: chords and accompaniment","Bass guitar: the bass line","Drum kit: the beat","Lead singer: the main vocalist; backing vocals add harmony","Some groups add acoustic instruments (trumpet, trombone, saxophone) or synthesisers"]},
+  {table:[["Technique","Meaning"],["Riff","A short repeated pattern."],["Hammer-on","A finger brought sharply down onto a guitar string to sound a note."],["Pitch bend","Bending the pitch slightly."],["Power chord","A guitar chord of root and 5th, with no 3rd."],["Distortion","An effect that gives a gritty, grungy sound."],["Slap bass","A percussive bass guitar sound made by bouncing the strings off the fretboard."],["Fill","A short improvised drum passage, often at the end of a phrase."],["Rim shot","The rim and head of a drum hit at the same time."],["Belt","A bright, strong, loud sound high in the chest voice."],["Falsetto","A male voice singing higher than its normal range."],["Syllabic","One note per syllable."],["Melismatic","One syllable sung over several notes."],["A cappella","Voices without instruments."]]}
+ ]},
+ {id:"tech",title:"Music technology",blocks:[
+  {table:[["Term","Meaning"],["Amplified","Made louder with an amplifier."],["Synthesised","Sounds created electronically."],["Panning","Moving the sound between left and right speakers."],["Phasing","An effect made by combining a sound with a phase-shifted copy of itself, giving a sweeping or swirling sound."],["Sample","A short section of recorded music that is reused (looped or layered)."],["Loop","A section repeated over and over."],["Reverb","An effect that imitates the many reflections of sound in a space, making it seem more resonant. Different from echo, where you hear a distinct repeat."],["Backing track","Recorded accompaniment that performers play or sing along with."],["Balance","The relative volume of the different parts."]]}
+ ]},
+ {id:"song",title:"Song structures",blocks:[
+  {table:[["Section","Meaning"],["Intro","Short opening, usually instrumental."],["Verse","Same music with different lyrics each time."],["Chorus","Repeated with the same lyrics each time (refrain); often contains the hook."],["Pre-chorus","A short build-up into the chorus."],["Middle 8","A contrasting section, often eight bars, with new musical ideas."],["Bridge","A link or transition between two sections."],["Instrumental break / solo","A section without vocals."],["Outro","The ending (coda)."]]},
+  {t:"A typical verse-chorus rock ballad: intro, verse 1, chorus, verse 2, chorus, middle 8, chorus, outro. You may also meet strophic songs (AAA), 32-bar song form (AABA, four eight-bar sections) and the twelve-bar blues."}
+ ]}
+],
+toto:[
+ {id:"tctx",title:"Background",blocks:[
+  {list:["Genre: soft rock","Written by band members David Paich and Jeff Porcaro","Recorded by the American rock band Toto in 1981 for their fourth studio album, Toto IV","Released in 1982; reached number one in America on 5 February 1983"]},
+  {h:"Instrumentation",t:"Rock band: drum kit with additional percussion, lead guitar, bass guitar, synthesisers, male lead vocals and male backing vocals."}
+ ]},
+ {id:"tstruct",title:"Structure",blocks:[
+  {t:"Verse-chorus form."},
+  {t:"The score prints some music once and uses repeats, so the bar numbers do not run in a single line from start to finish. The table lists the sections in the order you hear them, with the score bars each one uses."},
+  {table:[["Order heard","Section","Score bars","Length","Notes"],["1","Intro","1 to 4","4 bars","New music"],["2","Verse 1","5 to 39","35 bars","New music"],["3","Chorus 1","40 to 57","18 bars","New music"],["4","Link 1","58 to 65","8 bars","New music"],["5","Verse 2","14 to 39","26 bars","Repeat of part of verse 1, starting at bar 14"],["6","Chorus 2","40 to 57","18 bars","Repeat of chorus 1"],["7","Link 2","58 to 65","8 bars","Repeat of link 1"],["8","Instrumental","66 to 82","17 bars","New music"],["9","Chorus 3","40 onwards, ending with 83 to 92","22 bars","Final, extended chorus: starts with the chorus music from bar 40, then ends with the new bars 83 to 92"],["10","Outro","93 to 96","4 bars","New music"]]},
+  {tip:"Verse 2 is shorter than verse 1 because it starts at bar 14, missing the opening of verse 1. Chorus 3 is the only place where bars 83 to 92 are heard."}
+ ]},
+ {id:"tharm",title:"Riffs, harmony and tonality",blocks:[
+  {list:["Riff a uses a three-chord pattern: A, G sharp minor, C sharp minor. It is heard in the intro, verses, links, instrumental and outro.","Riff b uses the pentatonic scale (heard through E major). A pentatonic scale contains five different notes within an octave, for example E, F sharp, G sharp, B, C sharp.","Choruses use a standard chord pattern: vi, IV, I, V (F sharp minor, D, A, E).","Harmony is diatonic, with root position and inverted chords.","Harmonic rhythm (the rate of chord change) is mostly once per bar. This is different from the rhythm the instruments play: the riffs move in busy syncopated quavers while the chords underneath change only once a bar.","Tonality: most of the song is in B major; the choruses are in A major."]}
+ ]},
+ {id:"tother",title:"Melody, rhythm, texture, dynamics",blocks:[
+  {list:["Melody: mostly conjunct (moving by step) with a wide vocal range; vocal improvisations near the end","Metre: simple duple, 2/2 (split common time), two minim beats in a bar","Rhythm: ostinato rhythms for both riffs, almost all quavers, with constant syncopation","The vocal rhythm looks complex but follows the natural rhythm of the words","Texture: homophonic, melody and accompaniment","Tempo: moderately fast","Dynamics: mostly mezzo forte; choruses are forte"]}
+ ]}
+],
+el:[
+ {id:"melody",title:"Melody and intervals",blocks:[
+  {t:"Words for melody: conjunct (stepwise), disjunct (angular), scalic, arpeggio or broken chord, chromatic (moving in semitones), pentatonic (five-note scale), range (high, low, wide, narrow), sequence, imitation, repetition, answering phrase, countermelody, ornamentation, blue notes, fanfare, motif, leitmotif."},
+  {table:[["Interval","Distance","Example from C"],["Semitone","The smallest interval in standard Western notation: one piano-key step, counting black keys (E to F is a semitone, but C to D is not)","C to C sharp"],["Tone (major 2nd)","2 semitones","C to D"],["Major 3rd","4 semitones","C to E"],["Perfect 4th","5 semitones","C to F"],["Perfect 5th","7 semitones","C to G"],["Major 6th","9 semitones","C to A"],["Major 7th","11 semitones","C to B"],["Octave","12 semitones","C to the next C"]]},
+  {tip:"A microtone is an interval smaller than a semitone, heard in some Indian music such as bhangra vocals."}
+ ]},
+ {id:"rhythm",title:"Rhythm, metre and tempo",blocks:[
+  {h:"Metre",t:"Simple time: the beat divides into two (2/4 simple duple, 3/4 simple triple, 4/4 simple quadruple). Compound time: the beat is a dotted crotchet that divides into three (6/8 compound duple, 9/8 compound triple, 12/8 compound quadruple). Irregular metres such as 5/4 or 7/8 have an uneven number of beats."},
+  {h:"Rhythm words",t:"Dotted, syncopation, swing, on the beat, off-beat, triplet (a duration normally filled by two notes of the same value is divided into three equal notes, marked with a 3; this is not the same as compound time), driving rhythms, dance rhythms, rock rhythms, chaal (bhangra)."},
+  {table:[["Tempo","Meaning"],["Largo","Slow and broad"],["Lento / Adagio","Slow"],["Andante / Moderato","Walking pace / moderate"],["Allegretto","Fairly quick"],["Allegro / Vivace","Quick and lively"],["Presto","Faster than allegro"],["Accelerando","Gradually getting faster"],["Ritardando / Rallentando","Gradually getting slower"],["A tempo","Back to the original speed"],["Rubato","Flexible, ‘robbed’ time"],["Pause","Hold the note longer"]]}
+ ]},
+ {id:"dyn",title:"Dynamics and articulation",blocks:[
+  {table:[["Sign","Italian","Meaning"],["pp","Pianissimo","Softer than piano"],["p","Piano","Soft"],["mp","Mezzo piano","Moderately soft"],["mf","Mezzo forte","Moderately loud"],["f","Forte","Loud"],["ff","Fortissimo","Louder than forte"],["cresc.","Crescendo","Gradually getting louder"],["dim.","Diminuendo","Gradually getting quieter"],["sfz","Sforzando","A sudden stress or accent"]]},
+  {t:"Articulation: staccato (short, detached), legato (smooth), accent (emphasised), slurred, sustained, tongued, detached."}
+ ]},
+ {id:"harm",title:"Harmony and tonality",blocks:[
+  {t:"Harmony words: primary and secondary chords, inversion, diatonic, tonic, subdominant, dominant (7th), perfect, imperfect, plagal and interrupted cadences, chord progression, harmonic rhythm (how often chords change), drone, pedal, dissonance, power chords."},
+  {t:"Tonality words: major, minor, modal, pentatonic, modulation to the dominant, modulation to the relative major or minor."},
+  {tip:"You need roman numerals I, ii, iii, IV, V and vi in a major key, and chord symbols such as C, Dm, Em, F, G(7) and Am."}
+ ]},
+ {id:"timbre",title:"Texture and timbre",blocks:[
+  {t:"Timbre (sonority) is the particular sound of an instrument or voice. Describe it by naming instruments and voices, groupings (solo, duet, orchestra, string quartet, rhythm section), technology (synthesised, panning, reverb) and performance techniques (pizzicato, vibrato, falsetto, distortion)."},
+  {t:"Texture words: monophonic, homophonic, polyphonic, unison, chordal, layered, melody and accompaniment, countermelody, descant, round, canon, drone, Alberti bass, stab chords, walking bass, 2, 3 or 4 part texture."}
+ ]},
+ {id:"notation",title:"Reading music",blocks:[
+  {table:[["Note","Name","Beats (crotchet = 1)"],["@n:semibreve","Semibreve","4"],["@n:minim","Minim","2"],["@n:crotchet","Crotchet","1"],["@n:quaver","Quaver","½"],["@n:semiquaver","Semiquaver","¼"]]},
+  {t:"A dot after a note adds half its value: a dotted minim lasts 3 beats; a dotted crotchet lasts 1½ beats. Each note value has a matching rest."},
+  {h:"Clefs",t:"Treble clef lines from the bottom: E, G, B, D, F. Spaces: F, A, C, E. Bass clef lines from the bottom: G, B, D, F, A. Spaces: A, C, E, G. Middle C sits on a ledger line below the treble stave or above the bass stave."},
+  {h:"Key signatures (to four sharps or flats)",table:[["Sharps","Major key","Relative minor"],["1 (F♯)","G major","E minor"],["2 (F♯ C♯)","D major","B minor"],["3 (F♯ C♯ G♯)","A major","F♯ minor"],["4 (F♯ C♯ G♯ D♯)","E major","C♯ minor"],["Flats","Major key","Relative minor"],["1 (B♭)","F major","D minor"],["2 (B♭ E♭)","B♭ major","G minor"],["3 (B♭ E♭ A♭)","E♭ major","C minor"],["4 (B♭ E♭ A♭ D♭)","A♭ major","F minor"]]},
+  {h:"Signs",t:"Sharp raises a note by a semitone; flat lowers it by a semitone; natural cancels a sharp or flat. Staccato dot: detached. Slur: play smoothly. Tie: joins two notes of the same pitch into one longer note. Accent: emphasise. Pause: hold the note longer."}
+ ]}
+],
+ex:[
+ {id:"struct",title:"How Component 3 works",blocks:[
+  {list:["A listening exam worth 40% of the GCSE (96 marks)","Eight questions, two on each Area of Study","About 1 hour 15 minutes, depending on the length of the extracts","Questions 1 and 7 are on the set works: Badinerie (AoS1) and Africa (AoS4)","The remaining six questions use unfamiliar extracts, in the styles and with the features you have studied","The paper includes multiple-choice, short-answer, notation (dictation) and extended-response tasks. The specification says most are multiple choice or short answer, with one longer written answer. Check what each question asks for","You will complete the pitch or rhythm of a short passage (never both), in treble or bass clef, in simple time","Marks come from two assessment objectives: AO3 (demonstrate musical knowledge, 20%) and AO4 (make judgements about music, 20%)"]},
+  {tip:"You can answer many set work questions without hearing the extract, so learn the facts. Use the silence before the first extract to read the questions and underline key words."}
+ ]},
+ {id:"short",title:"Short questions",blocks:[
+  {list:["Read the question twice and underline the element it asks about (melody, texture, tonality and so on)","For multiple choice, give one answer unless the question asks for more","Give only the answer required, and make it clear","Know the meaning of every term in Appendix C, so you are choosing with confidence rather than guessing","Never leave a blank: a sensible guess may earn a mark"]}
+ ]},
+ {id:"compare",title:"Comparing extracts",blocks:[
+  {t:"A typical question: ‘Describe four differences between the two extracts [4]’. This is assessed by AO4."},
+  {list:["Compare the same element in both extracts. ‘Extract A is fast, extract B is homophonic’ is not a difference, because it compares tempo with texture","Make each point a clear contrast: ‘Extract A is in a major key; extract B is in a minor key’","Cover different elements: tempo, tonality, instruments, texture, dynamics, rhythm, melody","Say what happens in both extracts, not just one","One difference per mark: four marks means four separate differences"]}
+ ]},
+ {id:"terms",title:"Using musical terms and locating answers",blocks:[
+  {list:["Use the correct term from the specification: ‘conjunct’ rather than ‘goes up and down a bit’","When describing texture and instrumentation, don’t just list the instruments: say what each one does","Locate your answer: use bar numbers if there is a score (‘in bar 23’), sections in a set work (‘in verse 2’), lyrics if printed (‘on the word You’), or timing in an unfamiliar piece (‘at the beginning’, ‘when the violins enter’)"]}
+ ]},
+ {id:"long",title:"Longer written answers",blocks:[
+  {h:"Describe or explain?",table:[["Command","What it needs","Example"],["Describe","Say what you hear, using musical terms","The strings play rapid semiquavers."],["Explain","Say what you hear and why it matters: its effect or purpose","The rapid semiquavers create a sense of urgency, making the music suitable for a chase scene."]]},
+  {t:"Example: ‘Explain how this music is appropriate for a chase scene in a film [10]. In your answer refer to musical elements and the purpose and intention of the music.’"},
+  {list:["Identify a feature using the correct term","Give a location or example","Explain its effect or why it suits the purpose","Cover a range of elements: tempo, rhythm, melody, harmony, tonality, dynamics, texture, timbre","Think about context: when, where, who, why and how"]},
+  {tip:"A strong pattern for each point: feature, then where, then effect. ‘The tempo is fast (Allegro) from the start, which creates urgency for the chase.’"}
+ ]},
+ {id:"mistakes",title:"Common mistakes",blocks:[
+  {list:["Listing instruments without saying what they do","Writing about the wrong element (answering about melody when the question asks about harmony)","Giving more answers than asked in multiple choice","Vague words such as ‘nice’, ‘jumpy’ or ‘fast bit’ instead of musical terms","Describing only one extract in a comparison question","Leaving questions blank","Confusing tie and slur, or sequence and repetition"]},
+  {tip:"There are no marks for spelling or quality of written communication, but the examiner must be able to recognise the term."}
+ ]}
+]
+};
+
+/* FLASH[area] = [[front, back], ...] */
+const FLASH={
+a1:[["Binary form","AB: two sections, often each repeated (AABB). A moves to a related key; B returns to the tonic."],["Ternary form","ABA: a contrasting middle section, then A returns."],["Rondo form","ABACA: the main theme returns between contrasting episodes."],["Minuet and trio","Minuet, trio, minuet: a graceful triple-time dance, often the 3rd movement of a Classical symphony."],["Theme and variations","A theme followed by changed versions of it."],["Strophic","The same music for every verse (AAA)."],["Sequence","An idea repeated in the same part at a higher or lower pitch."],["Imitation","An idea copied in another part."],["Ostinato","A short pattern repeated many times."],["Pedal","A long held note, usually in the bass, while harmony changes above."],["Anacrusis","An up-beat before the first strong beat."],["Alberti bass","Broken-chord accompaniment, low, high, middle, high. Classical era."],["Terraced dynamics","Sudden changes between loud and soft. Baroque."],["Basso continuo","A bass instrument plus a chord instrument (such as cello and harpsichord). Baroque."],["Perfect cadence","V to I. Sounds finished."],["Imperfect cadence","Ends on V (for example I to V). Sounds unfinished."],["Plagal cadence","IV to I. The ‘Amen’ cadence."],["Interrupted cadence","V to vi. A surprise."],["Primary chords","I, IV and V."],["Modulation","Changing key, for example to the dominant or relative minor."],["Baroque dates and composers","1600 to 1750. Bach, Handel, Vivaldi."],["Classical dates and composers","1750 to 1810. Haydn, Mozart, Beethoven."],["Romantic dates and composers","1810 to 1910. Tchaikovsky, Grieg, Schumann, Brahms, Verdi, Wagner."]],
+bach:[["Badinerie: composer and dates","J. S. Bach (1685 to 1750), Baroque."],["Badinerie comes from…","Orchestral Suite No. 2 in B minor, BWV 1067. It is the last of seven movements."],["Badinerie: instrumentation","Flute, strings (violin 1, violin 2, viola, cello) and harpsichord."],["Badinerie: form","Binary, with each section repeated: AABB."],["Badinerie: section lengths","A = 16 bars, B = 24 bars."],["Badinerie: home key","B minor."],["Badinerie: where does section A end?","F sharp minor (the dominant minor), after passing through A major."],["Badinerie: keys in section B","F sharp minor, E minor, D major, G major, D major, back to B minor."],["Badinerie: time signature","2/4, simple duple."],["Badinerie: tempo","Allegro, though not marked on the score."],["Badinerie: motifs","Two motifs, X and Y, both starting with an anacrusis. X is all disjunct; Y mixes disjunct and conjunct."],["Badinerie: ornaments and devices","Trills, appoggiaturas, sequences."],["Badinerie: texture","Homophonic, melody and accompaniment. Flute and cello carry the main material."],["Badinerie: harmony","Diatonic; root position and inversions; V7 chords; a Neapolitan sixth; perfect and imperfect cadences."],["Badinerie: dynamics","None marked in the score; commonly performed forte; some performances use terraced dynamics."],["Neapolitan sixth","Usually a major chord on the flattened 2nd degree of the scale, most often in first inversion. Set work knowledge for Badinerie."],["Dominant minor (Badinerie)","F sharp minor: the minor key built on the 5th note of B minor. Not the same as the dominant chord (usually F sharp major in cadences)."],["Badinerie: harpsichord role","Reads the cello line: bass notes in the left hand, chords filled in with the right. Part of the basso continuo."]],
+a2:[["Monophonic","A single melodic line."],["Homophonic","Parts moving together in chords, or melody with chordal accompaniment."],["Polyphonic","Several independent melodic lines (contrapuntal)."],["Unison","Everyone plays or sings the same notes together."],["Descant","A decorative higher line above the melody."],["Countermelody","A second melody combined with the main theme."],["Round","A short vocal canon."],["Chamber music","Music for a small ensemble, first played in a room in a home."],["String quartet","Two violins, viola and cello."],["Trio sonata","Baroque: one or two soloists plus basso continuo."],["Rhythm section","Drums, bass and piano or guitar."],["Scat","Vocal improvisation on nonsense syllables."],["Blue notes","Flattened 3rd, 5th and 7th."],["Walking bass","A bass line moving up and down scales or arpeggios, usually in crotchets."],["Swing","A lilting jazz rhythm with a triplet feel."],["Call and response","A leader’s phrase answered by others."],["Twelve-bar blues chords","I I I I / IV IV I I / V IV I I."],["Recitative","Singing that copies the rhythm of speech."],["Overture","Orchestral introduction using tunes from the show."],["Soprano, alto, tenor, bass","Highest female, lower female, higher male, lowest male."],["Quintet / Sextet / Octet","5 / 6 / 8 performers."]],
+a3:[["Leitmotif","A recurring idea linked to a character, object or place."],["Thematic transformation","Changing a leitmotif to show how a character or situation develops."],["Underscoring","Music played under dialogue."],["Fanfare","A short brass tune based on the notes of a chord, announcing something important."],["Pizzicato","Plucking the strings."],["Arco","Playing with the bow."],["Tremolo","Rapid repeated notes giving a trembling effect."],["Divisi","A section splits to play two parts."],["Double stopping","Playing two strings at once."],["Muted","Using a mute to change or soften the sound."],["Glissando","A rapid slide over the notes."],["Dissonance","Notes that clash; creates tension."],["Chromatic harmony","Uses many semitones and notes outside the key."],["Minimalism","Short phrases repeated and changed gradually over time."],["Rising perfect 4th","Often sounds heroic."],["Semitone (in film music)","Can sound menacing."],["Tuned percussion","Timpani, glockenspiel, xylophone."],["Woodwind family","Flute, clarinet, oboe, bassoon, saxophone."],["Brass family","Trumpet, trombone, French horn, tuba."],["Sad scene features","Slow, minor, soft, legato, homophonic, sustained notes, conjunct melody."],["Chase scene features","Fast, loud, dissonant, syncopated, busy texture, disjunct melody, riffs."]],
+a4:[["Riff","A short repeated pattern."],["Power chord","Root and 5th only, no 3rd."],["Distortion","A gritty, grungy guitar effect."],["Slap bass","Percussive bass sound made by bouncing the strings off the fretboard."],["Hammer-on","Bringing a finger sharply down on a string to sound a note."],["Fill","A short drum passage between phrases."],["Rim shot","Rim and head of the drum struck together."],["Falsetto","Male voice singing above its normal range."],["Belt","Bright, strong, loud chest-voice singing."],["Melismatic","Several notes to one syllable."],["Syllabic","One note per syllable."],["Panning","Moving sound between left and right speakers."],["Phasing","A sound combined with a phase-shifted copy of itself: a sweeping, swirling effect."],["Sample","A recorded section reused in a new track."],["Reverb","Imitates the many reflections of sound in a room, making it more resonant. Not the same as a distinct echo."],["Middle 8","A contrasting section, often eight bars."],["32-bar song form","AABA, four eight-bar sections."],["Fusion","Two different styles combined."],["Bhangra features","Dhol drum, chaal rhythm, strong four-beat pulse often with triplet subdivisions, ‘Hoi!’ shouts, fused with pop."]],
+toto:[["Africa: genre","Soft rock."],["Africa: writers","David Paich and Jeff Porcaro (members of Toto)."],["Africa: recorded / released","Recorded 1981 for Toto IV; released 1982; US number one on 5 February 1983."],["Africa: form","Verse-chorus."],["Africa: order of sections","Intro, verse 1, chorus 1, link 1, verse 2, chorus 2, link 2, instrumental, chorus 3, outro."],["Africa: time signature","2/2 (split common time): two minim beats per bar."],["Africa: riff a chords","A, G sharp minor, C sharp minor."],["Africa: riff b","Uses the pentatonic scale (heard through E major)."],["Africa: chorus chords","vi, IV, I, V: F sharp minor, D, A, E."],["Africa: tonality","Verses mostly B major; choruses in A major."],["Africa: harmonic rhythm","Mostly one chord per bar. Harmonic rhythm is the rate of chord change, not the rhythm the instruments play."],["Pentatonic scale","A scale of five different notes within an octave. Riff b in Africa is pentatonic."],["Africa: rhythm","Ostinato riffs in quavers with constant syncopation."],["Africa: melody","Mostly conjunct with a wide vocal range; improvisations near the end."],["Africa: texture","Homophonic, melody and accompaniment."],["Africa: dynamics","Mostly mezzo forte; choruses forte."],["Africa: instruments","Drum kit plus percussion, lead and bass guitars, synthesisers, male lead and backing vocals."]],
+el:[["Conjunct","Moving by step."],["Disjunct","Moving by leap."],["Chromatic","Moving in semitones."],["Pentatonic","A scale of five different notes within an octave."],["Semitone","The smallest interval in standard Western notation: one piano-key step, such as E to F."],["Perfect 5th","7 semitones, such as C to G."],["Major 3rd","4 semitones, such as C to E."],["Octave","12 semitones: the same note name, higher or lower."],["Simple time","Beat divides into two: 2/4, 3/4, 4/4."],["Compound time","Dotted-crotchet beat dividing into three: 6/8, 9/8, 12/8."],["Triplet","A duration normally filled by two notes of the same value, divided into three equal notes (marked 3)."],["Syncopation","Accents off the beat."],["Rubato","Flexible, ‘robbed’ time."],["Allegretto","Fairly quick."],["Andante","Walking pace."],["Sforzando (sfz)","A sudden accent."],["Mezzo piano (mp)","Moderately soft."],["Harmonic rhythm","How often the chords change."],["Diatonic","Using only notes and chords of the key."],["Semibreve","4 crotchet beats."],["Dotted minim","3 crotchet beats."],["Treble clef lines","E G B D F (bottom to top)."],["Bass clef lines","G B D F A (bottom to top)."],["Two sharps","D major (or B minor)."],["Three flats","E flat major (or C minor)."],["Tie","Joins two notes of the same pitch into one longer note."]],
+ex:[["Component 3 weighting","40% of the GCSE, 96 marks."],["Number of questions","Eight: two on each Area of Study."],["Length of exam","About 1 hour 15 minutes."],["Which questions are on set works?","Question 1 (Badinerie) and Question 7 (Africa)."],["Dictation","Pitch or rhythm (never both), treble or bass clef, simple time."],["Comparison question","Four clear differences, each comparing the same element in both extracts."],["Describe vs explain","Describe: what you hear. Explain: what you hear plus its effect or purpose."],["Locating an answer","Bar number, section, lyric or timing."],["Longer answer pattern","Feature, where, effect, across several elements."],["AO3 and AO4","AO3: demonstrate musical knowledge. AO4: make evaluative and critical judgements."]]
+};
+
+/* ===== Question bank =====
+ M(topic, question, [correct, wrong, wrong, wrong], explanation)  multiple choice (options shuffled)
+ T(topic, statement, true/false, explanation)                     true or false
+ G(topic, sentence with ___, "answer|alternative", explanation)   gap fill
+ Level: add "*" at the start of the topic for a harder (application) question. */
+const M=(tp,q,o,ex)=>({k:"mcq",tp,q,o,ex}),T=(tp,q,a,ex)=>({k:"tf",tp,q,a,ex}),G=(tp,q,a,ex)=>({k:"gap",tp,q,a,ex});
+const QB={
+a1:[
+ M("periods","Which period does the harpsichord, terraced dynamics and basso continuo suggest?",["Baroque","Classical","Romantic","Minimalist"],"These are all Baroque features (1600 to 1750)."),
+ M("periods","Which composer belongs to the Classical era?",["Mozart","Vivaldi","Wagner","Bach"],"Haydn, Mozart and Beethoven are the main Classical composers."),
+ M("periods","Which feature is most typical of Romantic music?",["Rich, chromatic harmony and a large orchestra","Basso continuo","Terraced dynamics","Alberti bass"],"Romantic music uses large orchestras, wide dynamics and chromatic chords."),
+ M("periods","The Alberti bass is most associated with which era?",["Classical","Baroque","Romantic","Twentieth century"],"Alberti bass is a broken-chord accompaniment common in Classical keyboard music."),
+ M("*periods","An extract has a song-like melody, rich chromatic chords and the pianist uses rubato. Which period is it most likely from?",["Romantic","Baroque","Classical","Renaissance"],"Lyrical melody, chromatic harmony and rubato point to the Romantic era."),
+ T("periods","The Classical period comes before the Baroque period.",false,"Order: Baroque (1600 to 1750), Classical (1750 to 1810), Romantic (1810 to 1910)."),
+ T("periods","Balanced, regular phrases are a feature of Classical music.",true,"Classical music favours clear four-bar phrases."),
+ G("periods","Sudden changes between loud and soft in Baroque music are called ___ dynamics.","terraced","Terraced dynamics step between levels rather than changing gradually."),
+ M("forms","Which pattern shows rondo form?",["ABACA","AB","ABA","AAA"],"In rondo the A theme keeps returning between episodes."),
+ M("forms","Which form uses the same music for every verse of a song?",["Strophic","Ternary","Rondo","Binary"],"Strophic form is AAA."),
+ M("forms","In binary form, section A usually ends…",["in a related key, such as the dominant","on an interrupted cadence in the tonic","with the trio","with a coda"],"A moves to a related key; B returns to the tonic."),
+ M("*forms","A piece has a main tune, then a contrasting section in a new key, then the main tune returns. What is the form?",["Ternary","Binary","Strophic","Theme and variations"],"A, contrasting B, then A again: ABA, ternary."),
+ M("forms","The minuet and trio was often used as which movement of a Classical symphony?",["The third","The first","The second","The last"],"The minuet and trio was usually the third movement."),
+ T("forms","In a minuet and trio, the minuet is played again at the end.",true,"Minuet, trio, minuet. The returning minuet is played without repeats."),
+ T("forms","In theme and variations, the theme is never changed.",false,"Each variation changes the theme, for example its rhythm, harmony or key."),
+ G("forms","In rondo form, the contrasting sections between the returns of A are called ___.","episodes|episode","Episodes bring new ideas and keys."),
+ G("forms","Ternary form can be shown with the letters ___.","ABA","Three sections, with A returning."),
+ M("devices","An idea is repeated in the same part at a higher pitch. This is…",["sequence","imitation","ostinato","canon"],"Sequence is repetition at a different pitch in the same part."),
+ M("devices","An idea is copied by another part. This is…",["imitation","sequence","repetition","drone"],"Imitation means another part copies the idea."),
+ M("devices","Which device is a long held note in the bass while the harmony changes above it?",["Pedal","Anacrusis","Sequence","Syncopation"],"A pedal is a sustained bass note under changing chords."),
+ M("devices","An up-beat before the first strong beat of a phrase is called…",["an anacrusis","a pedal","a cadence","a motif"],"An anacrusis is a pick-up note or notes."),
+ M("devices","Which word describes a melody that moves mostly by leap?",["Disjunct","Conjunct","Scalic","Chromatic"],"Disjunct means moving by leap."),
+ M("*devices","The cello repeats the same two-bar pattern throughout a piece. Which device is this?",["Ostinato","Sequence","Imitation","Anacrusis"],"A repeated pattern is an ostinato."),
+ T("devices","Syncopation means accents placed off the beat.",true,"Syncopation shifts the accent away from the strong beats."),
+ T("devices","A canon and a round both use overlapping entries of the same melody.",true,"A round is a short vocal canon."),
+ G("devices","The notes of a chord played one after another make a broken chord or ___.","arpeggio","Arpeggio and broken chord mean the same thing."),
+ G("devices","A decoration of a note, such as a trill, is called ___.","ornamentation|an ornament|ornament","Ornaments decorate the melody, common in Baroque music."),
+ M("chords","Which chords are the primary chords?",["I, IV and V","I, ii and iii","ii, iii and vi","I, vi and vii"],"Primary chords are I, IV and V."),
+ M("chords","Which cadence is V to I?",["Perfect","Plagal","Imperfect","Interrupted"],"V to I is perfect and sounds finished."),
+ M("chords","Which cadence is known as the ‘Amen’ cadence?",["Plagal (IV to I)","Perfect (V to I)","Imperfect (I to V)","Interrupted (V to vi)"],"IV to I is the plagal cadence."),
+ M("chords","An interrupted cadence moves from…",["V to vi","IV to I","I to V","ii to V"],"V to vi surprises the listener, who expects I."),
+ M("*chords","A phrase ends on chord V and sounds unfinished. Which cadence is it?",["Imperfect","Perfect","Plagal","Interrupted"],"Any cadence ending on V is imperfect."),
+ M("chords","In C major, which chord is the dominant?",["G","F","Am","Dm"],"The dominant is chord V: in C major that is G."),
+ M("chords","In C major, the relative minor is…",["A minor","C minor","E minor","G minor"],"The relative minor shares the key signature: A minor."),
+ T("chords","Chord ii in a major key is a minor chord.",true,"ii, iii and vi are minor chords in a major key."),
+ T("chords","The dominant key of C major is F major.",false,"The dominant is chord V, so the dominant key is G major. F is the subdominant."),
+ G("chords","Changing key during a piece is called ___.","modulation","Modulation to the dominant or relative minor is common."),
+ G("chords","Chord IV is called the ___.","subdominant","I tonic, IV subdominant, V dominant.")
+],
+bach:[
+ M("bctx","Badinerie is taken from which larger work?",["Orchestral Suite No. 2 in B minor","Brandenburg Concerto No. 5","The Four Seasons","Messiah"],"It is the final movement of Orchestral Suite No. 2, BWV 1067."),
+ M("bctx","Which instrument is the soloist in Badinerie?",["Flute","Oboe","Violin","Harpsichord"],"The flute carries the solo line."),
+ M("bctx","How many movements are there in the suite that Badinerie comes from?",["Seven","Four","Three","Five"],"Badinerie is the last of seven movements."),
+ M("bctx","Bach lived from…",["1685 to 1750","1756 to 1791","1770 to 1827","1810 to 1856"],"Bach (1685 to 1750) was a Baroque composer."),
+ M("bctx","How many parts are written in the score of Badinerie?",["Five","Four","Three","Six"],"Flute, violin 1, violin 2, viola and cello."),
+ M("*bctx","How does the harpsichord player know what to play in Badinerie?",["They read the cello line and fill in chords with the right hand","They have a fully written-out part","They copy the flute melody","They improvise a new melody"],"The harpsichord reads the bass line and adds chords: this is basso continuo."),
+ T("bctx","Badinerie was composed in the Classical era.",false,"It is Baroque, composed around 1738 to 1739."),
+ T("bctx","The cello and harpsichord together form the basso continuo.",true,"A bass instrument plus a chord instrument."),
+ G("bctx","Badinerie is scored for flute, string orchestra and ___.","harpsichord","The harpsichord is the continuo chord instrument."),
+ M("bstruct","What is the form of Badinerie?",["Binary","Ternary","Rondo","Strophic"],"Binary: AB with each section repeated (AABB)."),
+ M("bstruct","How long is section A?",["16 bars","24 bars","8 bars","32 bars"],"A is 16 bars; B is 24 bars."),
+ M("bstruct","How long is section B?",["24 bars","16 bars","12 bars","40 bars"],"B is longer than A: 24 bars."),
+ M("bstruct","What is the home key of Badinerie?",["B minor","B major","D major","F sharp minor"],"The suite and the movement are in B minor."),
+ M("bstruct","In which key does section A end?",["F sharp minor","B minor","D major","A major"],"A ends in F sharp minor, the dominant minor."),
+ M("*bstruct","Which list shows the keys passed through in section B, in order?",["F♯ minor, E minor, D major, G major, D major, B minor","B minor, A major, F♯ minor","F♯ minor, A major, B minor","B minor, D major, F♯ minor, B minor"],"Section B travels through several keys before returning to the tonic."),
+ M("bstruct","Which key does section A pass through on its way to F sharp minor?",["A major","G major","E minor","D major"],"A moves from B minor through A major to F sharp minor."),
+ T("bstruct","Both sections of Badinerie end with a perfect cadence.",true,"Each section closes with V to I in its key."),
+ T("bstruct","Section B of Badinerie is shorter than section A.",false,"B (24 bars) is longer than A (16 bars)."),
+ G("bstruct","Because each section is repeated, the pattern of Badinerie can be written as AA___.","BB","AABB."),
+ G("bstruct","Section A ends in the ___ minor, F sharp minor.","dominant","F sharp is the dominant (5th note) of B minor, so F sharp minor is the dominant minor key."),
+ M("bmel","What is the time signature of Badinerie?",["2/4","3/4","6/8","4/4"],"Simple duple time, 2/4."),
+ M("bmel","Both motifs in Badinerie begin with…",["an anacrusis","a trill","a long note","a rest"],"Each motif starts with an up-beat."),
+ M("bmel","How does motif X move?",["Entirely disjunct","Entirely conjunct","Chromatically","By repeated notes only"],"Motif X leaps throughout; motif Y mixes leaps and steps."),
+ M("bmel","Which ornaments appear in Badinerie?",["Trills and appoggiaturas","Glissandos and pitch bends","Blue notes","Vibrato and tremolo"],"Trills and appoggiaturas are typical Baroque ornaments."),
+ M("bmel","Which note values make up almost all of the rhythm?",["Quavers and semiquavers","Minims and semibreves","Triplets","Dotted crotchets"],"Fast quavers and semiquavers drive the music."),
+ M("*bmel","No tempo marking is printed on the score. Which tempo is used in performance?",["Allegro","Adagio","Largo","Andante"],"It is played quick and lively, Allegro."),
+ T("bmel","Motif Y uses both conjunct and disjunct movement.",true,"Y mixes steps and leaps."),
+ T("bmel","Sequences are used in Badinerie.",true,"Sequences extend Bach’s ideas."),
+ G("bmel","Badinerie is in simple ___ time.","duple","Two crotchet beats in a bar."),
+ G("bmel","Badinerie is built from two short musical ideas called ___ X and Y.","motifs|motif","Motif X and motif Y."),
+ M("btex","What is the texture of Badinerie?",["Homophonic: melody and accompaniment","Monophonic","Polyphonic throughout","Unison"],"The flute melody is accompanied by the strings and continuo."),
+ M("btex","Which instruments carry the main musical material?",["Flute and cello","Violin 2 and viola","Harpsichord alone","Viola and cello"],"Flute and cello carry it, with violin 1 joining at times."),
+ M("btex","Which unusual chord does Bach use in Badinerie?",["A Neapolitan sixth","A power chord","A blue note chord","An augmented sixth in every bar"],"Your sheet lists a Neapolitan sixth alongside V7 chords. A Neapolitan sixth is usually a major chord on the flattened 2nd degree of the scale, in first inversion."),
+ M("btex","What dynamics are printed on the score?",["None","Forte and piano alternating","Crescendo throughout","Pianissimo"],"No dynamics are marked; it is commonly performed forte."),
+ M("*btex","Some recordings add sudden changes between loud and soft. What are these called?",["Terraced dynamics","Crescendos","Sforzandos","Rubato"],"Terraced dynamics are a Baroque feature."),
+ T("btex","The harmony of Badinerie is diatonic.",true,"It uses mainly chords of the key, with root position and inversions."),
+ T("btex","Violin 2 and viola play the busiest lines in Badinerie.",false,"They provide harmony with less busy lines."),
+ G("btex","Badinerie uses dominant ___ chords, written V7.","7th|seventh","V7 chords add a 7th above the dominant."),
+ G("btex","Although no dynamics are marked, Badinerie is commonly performed ___ (loud).","forte","Some performances add terraced dynamic contrasts."),
+ M("btex","What is a Neapolitan sixth chord?",["A major chord on the flattened 2nd degree, usually in first inversion","A chord of the root and 5th only","Chord V with an added 7th","A minor chord on the 6th degree"],"Set work term for Badinerie. Root and 5th only is a power chord; V with a 7th is a dominant 7th."),
+ M("*bstruct","In B minor, what is the difference between the dominant minor key and the dominant chord?",["The dominant minor key is F♯ minor; the dominant chord in cadences is usually F♯ major","They are the same thing","The dominant minor key is E minor; the dominant chord is F♯ minor","The dominant chord is always minor in a minor key"],"Both are built on F sharp, the 5th note. Cadences in minor keys usually use a major dominant chord with a raised leading note (A sharp).")
+],
+a2:[
+ M("tex","Which texture is a single melodic line with no accompaniment?",["Monophonic","Homophonic","Polyphonic","Chordal"],"Mono means one."),
+ M("tex","Several independent melodies at once is called…",["polyphonic","homophonic","unison","monophonic"],"Polyphonic (contrapuntal) texture."),
+ M("tex","A decorative higher line above the main melody is a…",["descant","drone","walking bass","riff"],"A descant sits above the melody."),
+ M("tex","All parts play exactly the same notes together. This is…",["unison","canon","layered","chordal"],"Unison means one sound."),
+ M("*tex","A choir sings a hymn with all voices moving in the same rhythm in chords. Which texture is this?",["Homophonic (chordal)","Polyphonic","Monophonic","Canon"],"Parts moving together in chords is homophonic."),
+ M("*tex","Instruments enter one at a time, each adding a new part on top. Which texture is being built?",["Layered","Monophonic","Unison","Round"],"Adding parts on top of each other is layering."),
+ T("tex","A round is a type of canon.",true,"A round is a short vocal canon."),
+ T("tex","Homophonic and polyphonic mean the same thing.",false,"Homophonic parts move together; polyphonic parts are independent."),
+ G("tex","A new melody played at the same time as the main theme is a ___.","countermelody|counter melody|counter-melody","A countermelody adds interest to a repeated theme."),
+ M("chamber","How many players are in a quintet?",["Five","Four","Six","Three"],"Quintet means five."),
+ M("chamber","Which instruments make up a string quartet?",["Two violins, viola and cello","Violin, viola, cello and double bass","Four violins","Violin, cello, piano and flute"],"Two violins, viola and cello."),
+ M("chamber","Chamber music was first played…",["in a room in someone’s home","in large opera houses","outdoors at festivals","in churches only"],"‘Chamber’ means room."),
+ M("chamber","A Baroque trio sonata featured one or two soloists plus…",["basso continuo","a full orchestra","a choir","a rhythm section"],"Basso continuo: bass instrument plus chord instrument."),
+ T("chamber","Romantic chamber music used a wider range of instruments, such as the piano quintet.",true,"Groups became more varied in the Romantic era."),
+ G("chamber","A group of eight performers is an ___.","octet","Octet: eight."),
+ M("jazz","Vocal improvisation using nonsense syllables is called…",["scat","recitative","falsetto","a cappella"],"Scat singing is a jazz technique."),
+ M("jazz","Blue notes are the…",["flattened 3rd, 5th and 7th","sharpened 4th and 6th","notes of a pentatonic scale","highest notes in a melody"],"Blue notes are flattened 3rd, 5th and 7th."),
+ M("jazz","Which instruments form a rhythm section?",["Drums, bass and piano or guitar","Trumpet, trombone and saxophone","Violin, viola and cello","Flute, oboe and clarinet"],"The rhythm section keeps the beat and harmony."),
+ M("jazz","How many bars are in one cycle of the blues chord pattern?",["12","8","16","32"],"Twelve-bar blues."),
+ M("*jazz","Which chord is played in bars 5 and 6 of a twelve-bar blues?",["IV","V","I","vi"],"I I I I / IV IV I I / V IV I I."),
+ M("*jazz","In a twelve-bar blues in C, which chord comes in bar 9?",["G","F","C","Am"],"Bar 9 is chord V: G in C major."),
+ T("jazz","A walking bass usually moves in steady crotchets up and down scales or arpeggios.",true,"It walks through the notes."),
+ T("jazz","Call and response means everyone plays in unison.",false,"A leader plays or sings a phrase and others answer."),
+ G("jazz","Music made up on the spot is called ___.","improvisation|improvised","Improvisation is central to jazz."),
+ G("jazz","A jazzy rhythm with a lilting triplet feel is called ___.","swing","Swing rhythms."),
+ M("theatre","A vocal style that copies the rhythms of speech is…",["recitative","overture","chorus","duet"],"Recitative moves the story along."),
+ M("theatre","The orchestral introduction to a musical is the…",["overture","finale","reprise","recitative"],"The overture usually uses tunes from the show."),
+ M("theatre","In musical theatre, a song sung by the full cast is usually called a…",["chorus","solo","duet","trio"],"Chorus: a large group, usually the whole company."),
+ T("theatre","Music played under spoken dialogue in a show is called underscore.",true,"Underscore supports the drama without stopping it."),
+ M("voices","Which is the highest female voice?",["Soprano","Alto","Tenor","Bass"],"Soprano is highest; alto is lower."),
+ M("voices","Which is the higher male voice?",["Tenor","Bass","Alto","Soprano"],"Tenor is higher; bass is lowest."),
+ G("voices","Singing without instrumental accompaniment is called a ___.","cappella|a cappella","A cappella.")
+],
+a3:[
+ M("fmotif","A recurring musical idea linked to a character, object or place is a…",["leitmotif","riff","fanfare","pedal"],"Leitmotifs follow characters through a film."),
+ M("fmotif","A short brass tune based on the notes of a chord, announcing someone important, is a…",["fanfare","lullaby","drone","sequence"],"Fanfares often use brass and chord notes."),
+ M("fmotif","Music playing underneath dialogue is called…",["underscoring","overture","a cappella","recitative"],"Underscoring supports speech."),
+ M("*fmotif","A hero’s theme returns slowly, softly and in a minor key after the hero is defeated. What technique is this?",["Thematic transformation","Imitation","Pedal","Strophic form"],"Changing a leitmotif to show a change in the story."),
+ T("fmotif","Darth Vader’s theme in Star Wars is an example of a leitmotif.",true,"It is linked to one character."),
+ G("fmotif","A short melodic or rhythmic idea is called a ___.","motif","A motif can be developed through a piece."),
+ G("fmotif","A melody that moves around the notes of a triad is described as ___.","triadic","Scalic follows a scale; triadic follows a triad."),
+ M("ftech","Plucking the strings of a violin is called…",["pizzicato","arco","tremolo","legato"],"Pizzicato means plucked."),
+ M("ftech","Using the bow on a string instrument is called…",["arco","pizzicato","divisi","glissando"],"Arco means with the bow."),
+ M("ftech","Rapidly repeating a note to create a trembling effect is…",["tremolo","vibrato","trill","staccato"],"Tremolo is often used for tension."),
+ M("ftech","Playing two strings at the same time is called…",["double stopping","divisi","pizzicato","double tonguing"],"Double stopping produces two notes at once."),
+ M("ftech","A rapid slide over the notes is a…",["glissando","trill","drum roll","mute"],"Glissando: a slide."),
+ M("*ftech","The violins split so that half play one note and half play another from the same line. This is…",["divisi","double stopping","unison","tremolo"],"Divisi means divided."),
+ T("ftech","A mute is used to make brass or string instruments louder.",false,"A mute softens or changes the tone."),
+ T("ftech","Vibrato is a slight wobble in pitch used for expression.",true,"Vibrato adds warmth."),
+ G("ftech","Alternating rapidly between two neighbouring notes is a ___.","trill","A trill is an ornament."),
+ M("finst","Which instrument belongs to the woodwind family?",["Bassoon","Trombone","Timpani","Harp"],"Bassoon is a double-reed woodwind instrument."),
+ M("finst","Which of these is tuned percussion?",["Glockenspiel","Snare drum","Triangle","Cymbal"],"Glockenspiel, xylophone and timpani are tuned."),
+ M("finst","Which instrument belongs to the brass family?",["French horn","Saxophone","Oboe","Cello"],"The saxophone is woodwind because it uses a reed."),
+ M("*finst","In a film score, the horns play a bold rising theme while the strings hold a tremolo chord underneath. Which description fits best?",["Horns carry the heroic melody; tremolo strings add tension and shimmer","Strings carry the melody; horns play the bass line","All instruments play in unison","Horns play pizzicato while strings play a fanfare"],"Exam answers should say what each instrument does, not just name it."),
+ M("*finst","A low, held note on the double basses and bassoon under changing chords would usually be described as…",["a pedal note that builds tension","a fanfare announcing a hero","a walking bass","an Alberti bass"],"Describing how instruments are used earns more marks than naming them."),
+ M("finst","Which string instrument plays the lowest notes?",["Double bass","Cello","Viola","Violin"],"Double bass is the lowest."),
+ T("finst","The harp is part of the string family.",true,"Its strings are plucked."),
+ M("fmood","Which features would suit a sad, reflective scene?",["Slow tempo, minor key, soft legato strings","Fast tempo, brass fanfares, accents","Syncopated drums and distortion","Loud dissonant stabs"],"Slow, minor, soft and smooth suits sadness."),
+ M("fmood","Which interval is often used to sound heroic?",["A rising perfect 4th","A falling semitone","A tritone","A minor 2nd cluster"],"Rising 4ths and 5ths sound bold."),
+ M("fmood","Notes that clash and create tension are described as…",["dissonant","consonant","diatonic","pentatonic"],"Dissonance creates tension."),
+ M("*fmood","A horror scene uses a low, held note in the double basses while high violins play clashing notes. Which two features are used?",["Pedal note and dissonance","Fanfare and consonance","Alberti bass and strophic form","Walking bass and swing"],"A held low note is a pedal; clashing notes are dissonant."),
+ M("*fmood","Which tempo change would increase excitement as a chase builds?",["Accelerando","Ritardando","Rallentando","Pause"],"Accelerando gets gradually faster."),
+ T("fmood","A semitone can sound menacing in film music.",true,"Close, clashing intervals sound threatening."),
+ T("fmood","Consonant harmony usually creates tension.",false,"Consonant harmony sounds settled; dissonance creates tension."),
+ G("fmood","A style that repeats short phrases and changes them gradually over time is called ___.","minimalism|minimalist","Minimalism is often used in film scores."),
+ G("fmood","Music that uses many notes outside the key, moving in semitones, is described as ___.","chromatic","Chromatic harmony adds colour or unease."),
+ M("fbasics","A film soundtrack can include…",["a specially composed score, songs written for the film, or existing music","only orchestral music","only pop songs","only music written before 1900"],"All three are used.")
+],
+a4:[
+ M("pinst","A guitar chord using only the root and the 5th is a…",["power chord","seventh chord","diminished chord","Neapolitan chord"],"No 3rd, so it is neither major nor minor."),
+ M("pinst","A percussive bass guitar sound made by bouncing the strings off the fretboard is…",["slap bass","hammer-on","pitch bend","rim shot"],"Slap bass is common in funk."),
+ M("pinst","A male singer using a voice higher than his normal range is singing in…",["falsetto","belt","scat","recitative"],"Falsetto is a light, high head voice."),
+ M("pinst","One syllable sung over several notes is…",["melismatic","syllabic","staccato","a cappella"],"Melismatic writing stretches a syllable."),
+ M("pinst","Which guitarist usually plays the chords?",["Rhythm guitar","Lead guitar","Bass guitar","Slide guitar"],"Lead plays melody and solos; rhythm plays chords."),
+ M("pinst","A short improvised drum passage at the end of a phrase is a…",["fill","loop","riff","sample"],"Drum fills link phrases."),
+ M("*pinst","A singer sings one note for each syllable of the lyrics. This is…",["syllabic","melismatic","falsetto","pitch bend"],"Syllabic: one note per syllable."),
+ T("pinst","Distortion gives the guitar a gritty, grungy sound.",true,"Common in rock and metal."),
+ T("pinst","Belt is a quiet, breathy singing style.",false,"Belt is bright, strong and loud in the chest voice."),
+ G("pinst","Hitting the rim and head of a drum at the same time is a ___ shot.","rim","A rim shot gives a sharp crack."),
+ G("pinst","A short repeated pattern in pop and rock is a ___.","riff","Riffs are often played by guitar or bass."),
+ M("tech","Moving the sound between left and right speakers is…",["panning","phasing","reverb","looping"],"Panning places sounds across the stereo field."),
+ M("tech","A short section of recorded music reused in a new track is a…",["sample","fill","middle 8","hook"],"Samples can be looped or layered."),
+ M("tech","An effect that imitates the many reflections of sound in a space, making it more resonant, is…",["reverb","distortion","panning","amplification"],"Reverb is different from a distinct echo, where you hear a clear repeat."),
+ M("tech","Combining a sound with a phase-shifted copy of itself to give a sweeping, swirling effect is called…",["phasing","panning","balance","sampling"],"Phasing comes from the phase shift between the two copies."),
+ T("tech","Reverb and echo are the same effect.",false,"Echo is a distinct repeat of the sound; reverb is many blended reflections that make a sound seem to be in a room or hall."),
+ T("tech","Synthesised sounds are created electronically.",true,"Synthesisers generate sound electronically."),
+ G("tech","A section of music repeated over and over in a track is a ___.","loop","Loops are used in pop, hip hop and dance music."),
+ M("song","Which section has the same lyrics every time it returns?",["Chorus","Verse","Intro","Bridge"],"Verses change their words; the chorus repeats them."),
+ M("song","A contrasting section, often eight bars long, is the…",["middle 8","outro","pre-chorus","hook"],"The middle 8 brings new ideas."),
+ M("song","32-bar song form follows which pattern?",["AABA","ABAB","ABACA","AAA"],"Four eight-bar sections: A A B A."),
+ M("song","The ending of a pop song is called the…",["outro","intro","bridge","verse"],"Outro, or coda."),
+ M("*song","A song uses the same melody each verse with different words and no chorus. Which structure is this?",["Strophic","Verse-chorus","32-bar song form","Rondo"],"Strophic: AAA."),
+ T("song","A bridge is a link or transition between two sections.",true,"It joins sections together."),
+ T("song","Twelve-bar blues is found only in jazz and never in popular music.",false,"Twelve-bar blues is used in rock and pop too."),
+ G("song","A short build-up section leading into the chorus is a ___.","pre-chorus|prechorus|pre chorus","Many pop songs use a pre-chorus."),
+ M("genres","Mixing two different musical styles is called…",["fusion","sampling","minimalism","phasing"],"Fusion combines styles, such as jazz fusion."),
+ M("genres","Which drum is central to bhangra?",["Dhol","Tabla","Timpani","Snare drum"],"The dhol plays the chaal rhythm."),
+ M("genres","Which rhythm pattern is typical of bhangra?",["Chaal","Swing","Walking bass","Alberti"],"The chaal rhythm, played on the dhol."),
+ M("*genres","A track mixes Punjabi folk instruments, shouts of ‘Hoi!’ and electronic drum loops. Which genre is it?",["Bhangra","Reggae","Soul","Heavy metal"],"These are bhangra features."),
+ T("genres","Bhangra often has a strong four-beat pulse with triplet subdivisions.",true,"The specification describes each crotchet beat divided into three, alongside the chaal rhythm. Not every bhangra track works the same way."),
+ G("genres","Combining jazz and pop creates jazz ___.","fusion","Jazz fusion is a popular genre.")
+],
+toto:[
+ M("tctx","Which genre is Africa?",["Soft rock","Heavy metal","Reggae","Bhangra"],"Africa is a soft rock song."),
+ M("tctx","Who wrote Africa?",["David Paich and Jeff Porcaro","Paul McCartney and John Lennon","Elton John and Bernie Taupin","Freddie Mercury"],"Both were members of Toto."),
+ M("tctx","Which album is Africa from?",["Toto IV","Thriller","Rumours","Toto"],"Toto’s fourth studio album."),
+ M("tctx","When was Africa released?",["1982","1975","1990","1969"],"Recorded in 1981, released in 1982."),
+ T("tctx","Africa reached number one in America in February 1983.",true,"On 5 February 1983."),
+ T("tctx","Africa features female lead vocals.",false,"It has male lead vocals and male backing vocals."),
+ M("tctx","Which instruments are heard in Africa?",["Drum kit and percussion, lead and bass guitars, synthesisers, male voices","String quartet and harpsichord","Brass band","Sitar, dhol and tumbi"],"A rock band line-up with synthesisers."),
+ M("tstruct","What is the form of Africa?",["Verse-chorus","Binary","Strophic","Rondo"],"Verse-chorus form."),
+ M("tstruct","How long is the intro?",["4 bars","8 bars","16 bars","2 bars"],"Bars 1 to 4."),
+ M("tstruct","Which section comes straight after chorus 1?",["Link 1","Verse 2","Instrumental","Outro"],"Chorus 1 is followed by link 1."),
+ M("tstruct","Which section comes after link 2?",["Instrumental","Chorus 3","Verse 2","Outro"],"Link 2 leads into the instrumental."),
+ M("*tstruct","Why is verse 2 shorter than verse 1?",["It starts at bar 14, missing the start of verse 1","It is played faster","It has no vocals","It is in a different time signature"],"Verse 1 is bars 5 to 39; verse 2 is bars 14 to 39."),
+ M("tstruct","How many choruses are there?",["Three","Two","Four","One"],"Chorus 1, chorus 2 and chorus 3."),
+ M("*tstruct","Which bars are heard only in chorus 3?",["83 to 92","40 to 57","58 to 65","14 to 39"],"Chorus 3 starts with the chorus music from bar 40, then ends with new bars 83 to 92 before the outro."),
+ M("*tstruct","Why do the bar numbers for Africa not run in one continuous line?",["The score repeats some sections, so later sections reuse earlier bar numbers","The song changes time signature","Bars are numbered backwards","Each instrument has different bar numbers"],"Verse 2, chorus 2 and link 2 reuse earlier bars; chorus 3 starts at bar 40 again."),
+ T("tstruct","The instrumental section comes before chorus 3.",true,"Instrumental (bars 66 to 82), then chorus 3."),
+ G("tstruct","The final section of Africa, bars 93 to 96, is the ___.","outro","A 4-bar outro."),
+ M("tharm","Which chords make up riff a?",["A, G♯m, C♯m","F♯m, D, A, E","B, E, F♯","C, F, G"],"Riff a is a three-chord pattern: A, G sharp minor, C sharp minor."),
+ M("tharm","Which chord pattern do the choruses use?",["vi, IV, I, V","I, IV, V, I","I, V, vi, IV","ii, V, I"],"F sharp minor, D, A, E in A major."),
+ M("tharm","Which scale does riff b use?",["Pentatonic","Chromatic","Whole tone","Blues scale with blue notes"],"Riff b uses the pentatonic scale."),
+ M("tharm","What key are the choruses in?",["A major","B major","E major","F sharp minor"],"The choruses are in A major; most of the rest is in B major."),
+ M("tharm","In what key is most of the song (outside the choruses)?",["B major","A major","C sharp minor","G major"],"Most of the song is in B major."),
+ M("*tharm","How often do the chords usually change in Africa?",["About once per bar","Every beat","Every four bars","Only at the end of each section"],"The harmonic rhythm is mostly once per bar."),
+ M("*tharm","In the chorus key of A major, which chord is vi?",["F♯ minor","D major","E major","B minor"],"Count six notes up from A: F sharp. Chord vi is F sharp minor."),
+ T("tharm","Riff a is heard in the intro, verses, links, instrumental and outro.",true,"It runs through most of the song."),
+ M("*tharm","In Africa, the riffs move in busy quavers while the chords change about once a bar. Which statement is correct?",["The harmonic rhythm is slow even though the instrumental rhythm is busy","The harmonic rhythm is fast because the riffs are fast","Harmonic rhythm and rhythm mean the same thing","There is no harmonic rhythm in a riff"],"Harmonic rhythm is the rate of chord change, which is different from the rhythm the instruments play."),
+ M("tharm","What is a pentatonic scale?",["A scale of five different notes within an octave","A scale that moves only in semitones","A seven-note major scale","A scale with blue notes on every degree"],"Riff b in Africa uses the pentatonic scale."),
+ T("tharm","The harmony of Africa is mostly chromatic.",false,"The harmony is diatonic, with root position and inverted chords."),
+ G("tharm","The rate at which chords change is called the harmonic ___.","rhythm","Harmonic rhythm."),
+ M("tother","What is the time signature of Africa?",["2/2 (split common time)","3/4","6/8","5/4"],"Two minim beats per bar."),
+ M("tother","Which rhythmic feature is constant in the riffs?",["Syncopation","Swing","Triplets","Dotted minims"],"The quaver riffs use constant syncopation."),
+ M("tother","How does the vocal melody mostly move?",["Conjunct, with a wide range","Disjunct, with a narrow range","Chromatically","On one repeated note"],"Mostly conjunct, with a wide vocal range."),
+ M("tother","What are the dynamics of the choruses?",["Forte","Pianissimo","Mezzo piano","They get gradually quieter"],"Mostly mezzo forte, with forte choruses."),
+ M("tother","What is the texture of Africa?",["Homophonic: melody and accompaniment","Monophonic","Canon","Polyphonic throughout"],"Melody with accompaniment."),
+ T("tother","Vocal improvisations are heard towards the end of Africa.",true,"The singer improvises near the end."),
+ T("tother","The riffs in Africa are built mostly from semibreves.",false,"They are almost all quavers."),
+ G("tother","Africa is in simple ___ time, with two minim beats in a bar.","duple","2/2 is simple duple."),
+ G("tother","The tempo of Africa is moderately ___.","fast|quick","Moderately fast.")
+],
+el:[
+ M("melody","How many semitones are in a perfect 5th?",["7","5","4","12"],"C to G is 7 semitones."),
+ M("melody","Which interval is C up to E?",["Major 3rd","Perfect 4th","Major 2nd","Perfect 5th"],"C, D, E: a major 3rd (4 semitones)."),
+ M("melody","A melody moving in semitones is…",["chromatic","pentatonic","disjunct","diatonic"],"Chromatic movement uses semitones."),
+ M("melody","How many notes are in a pentatonic scale?",["Five","Seven","Six","Eight"],"Penta means five."),
+ M("*melody","C up to F is which interval?",["Perfect 4th","Perfect 5th","Major 3rd","Major 6th"],"C, D, E, F: count four letter names, so a 4th (5 semitones)."),
+ M("*melody","A melody goes C D E F G in steady notes. Which two words describe it?",["Conjunct and scalic","Disjunct and triadic","Chromatic and angular","Pentatonic and leaping"],"It moves by step up a scale."),
+ T("melody","An octave has 12 semitones.",true,"C to the next C."),
+ T("melody","A microtone is larger than a tone.",false,"A microtone is smaller than a semitone."),
+ G("melody","The interval from C up to D is a tone, also called a major ___.","2nd|second","A tone is a major 2nd."),
+ M("rhythm","Which time signature is compound duple?",["6/8","2/4","3/4","9/8"],"6/8 has two dotted-crotchet beats."),
+ M("rhythm","Which time signature is simple triple?",["3/4","6/8","2/2","12/8"],"Three crotchet beats per bar."),
+ M("rhythm","A duration normally filled by two notes of the same value is divided into three equal notes. This is a…",["triplet","dotted rhythm","syncopation","tie"],"A triplet is marked with a 3. It is not the same as compound time, where every beat divides into three."),
+ M("*rhythm","What is the difference between rhythm and metre?",["Rhythm is the pattern of note lengths; metre is how the beats are grouped in bars","They mean the same thing","Metre is the speed; rhythm is the volume","Rhythm is only for drums; metre is only for melody"],"Metre is shown by the time signature, such as 3/4. Rhythm is the pattern of long and short notes played over it."),
+ M("*rhythm","A triplet is marked in a piece in 4/4. Is the piece in compound time?",["No: a triplet divides one duration into three, but the beat is still simple","Yes: any triplet makes it compound time","Yes: 4/4 is a compound time signature","No: triplets only appear in 6/8"],"Compound time divides every beat into three; a triplet is a one-off division in simple time."),
+ M("rhythm","Which tempo marking means walking pace?",["Andante","Allegro","Presto","Lento"],"Andante: walking pace."),
+ M("rhythm","Gradually getting slower is…",["rallentando","accelerando","a tempo","vivace"],"Rallentando and ritardando both mean slowing down."),
+ M("rhythm","Rubato means…",["flexible, ‘robbed’ time","a return to the original speed","gradually getting louder","detached notes"],"Rubato lets the performer stretch the beat."),
+ M("*rhythm","5/4 and 7/8 are examples of…",["irregular metre","simple duple time","compound time","common time"],"An uneven number of beats per bar."),
+ T("rhythm","A dotted crotchet lasts one and a half beats.",true,"1 + ½ = 1½."),
+ T("rhythm","Allegretto is slower than Adagio.",false,"Allegretto is fairly quick; Adagio is slow."),
+ G("rhythm","Gradually getting faster is called ___.","accelerando","Accelerando."),
+ G("rhythm","Returning to the original speed is marked a ___.","tempo","A tempo."),
+ M("dyn","Which dynamic is moderately loud?",["mf","mp","pp","p"],"Mezzo forte: moderately loud."),
+ M("dyn","Which marking means a sudden accent?",["sfz","dim.","cresc.","mp"],"Sforzando."),
+ M("dyn","Which is the quietest?",["pp","mp","p","mf"],"Pianissimo is softer than piano."),
+ M("dyn","Short, detached notes are…",["staccato","legato","sustained","slurred"],"Staccato is detached."),
+ T("dyn","Diminuendo means gradually getting quieter.",true,"Also written dim."),
+ G("dyn","Gradually getting louder is a ___.","crescendo|cresc","Crescendo, written cresc. or with a hairpin."),
+ M("harm","The rate at which chords change is called…",["harmonic rhythm","tempo","metre","tonality"],"Harmonic rhythm."),
+ M("harm","Diatonic harmony is…",["based on the notes and chords belonging to the key","made up only of chromatic chords","harmony that uses no chords","always in a minor key"],"A diatonic piece can still include the occasional chromatic note."),
+ M("*melody","A melody repeats a two-bar idea exactly, then plays it again starting a step higher. What are the two devices, in order?",["Repetition, then sequence","Sequence, then repetition","Imitation, then canon","Ostinato, then imitation"],"Exact repeat is repetition; repeat at a different pitch in the same part is sequence."),
+ M("*melody","Two notes of the same pitch are joined by a curved line. What is the line?",["A tie","A slur","A phrase mark","An accent"],"Same pitch: tie. Different pitches: slur."),
+ M("melody","Which pair of notes is a semitone apart?",["E and F","C and D","F and G","A and B"],"E to F is one piano-key step with no black key between. C to D, F to G and A to B are tones."),
+ M("harm","Using only the notes and chords of the key is…",["diatonic","chromatic","modal","atonal"],"Diatonic harmony stays in the key."),
+ M("*harm","In G major, what is chord IV?",["C","D","Em","Am"],"Count four notes up from G: G, A, B, C."),
+ M("*harm","In F major, what is chord V?",["C","B♭","Dm","G"],"F, G, A, B♭, C: chord V is C."),
+ T("harm","The relative minor of G major is E minor.",true,"Both have one sharp."),
+ G("harm","A chord in which a note other than the root is in the bass is an ___.","inversion","Root position or inversion."),
+ M("timbre","The particular sound quality of an instrument or voice is its…",["timbre","texture","tonality","tempo"],"Timbre is also called sonority."),
+ T("timbre","Stab chords are short, sharp chords.",true,"Often played by brass or keyboards in pop and funk."),
+ G("timbre","The word for the particular sound of an instrument, also called timbre, is ___.","sonority","Sonority and timbre mean the same.")
+],
+ex:[
+ M("struct","What percentage of the GCSE is Component 3?",["40%","30%","50%","25%"],"Performing 30%, composing 30%, appraising 40%."),
+ M("struct","How many questions are in the Component 3 exam?",["Eight","Six","Ten","Four"],"Eight: two on each Area of Study."),
+ M("struct","How long is the exam?",["About 1 hour 15 minutes","45 minutes","2 hours","1 hour 45 minutes"],"About 1 hour 15 minutes."),
+ M("struct","Which questions are on the set works?",["Questions 1 and 7","Questions 1 and 2","Questions 7 and 8","Question 8 only"],"Q1 Badinerie, Q7 Africa."),
+ M("struct","What kinds of task appear on the paper?",["Multiple choice, short answer, notation (dictation) and an extended response","Only multiple choice","Only essays","Only notation questions"],"Most questions are multiple choice or short answer, but check what each question asks for."),
+ M("struct","In the dictation question, you will be asked to complete…",["pitch or rhythm, never both","pitch and rhythm together","only chords","only lyrics"],"One or the other."),
+ T("struct","You can take the score of the set works into the exam.",false,"Scores are not allowed; sections are printed on the paper if needed."),
+ T("struct","There are no marks for spelling or quality of written communication.",true,"But your terms must be recognisable."),
+ M("compare","Which of these is a valid difference for a comparison answer?",["Extract A is fast; extract B is slow","Extract A is fast; extract B is homophonic","Extract A uses violins","Both extracts are nice"],"A difference must compare the same element (here, tempo) in both extracts."),
+ M("long","Which sentence explains rather than describes?",["The rapid semiquavers create a sense of urgency, suiting a chase scene.","The strings play rapid semiquavers.","There are semiquavers.","The music is in 4/4."],"Explaining adds the effect or purpose to what you hear."),
+ M("compare","For ‘Describe four differences between the two extracts [4]’, the best approach is…",["four separate contrasts, each mentioning both extracts","a description of extract A only","one detailed point about tempo","a list of instruments in each"],"Each mark needs a clear contrast."),
+ M("terms","Which answer best describes texture and instrumentation?",["Violins play the melody while the flute plays a descant","Violins, piano and flute","It sounds full","Lots of instruments"],"Say what each instrument does; don’t just list them."),
+ M("terms","In an unfamiliar extract with no score, how should you locate an answer?",["By describing when it happens, such as ‘when the violins enter’","By guessing a bar number","By leaving it out","By naming the composer"],"Use timing or events if there are no bar numbers."),
+ M("short","In a multiple-choice question that does not say otherwise, how many answers should you give?",["One","Two","As many as might be right","None if unsure"],"One answer unless the question says more."),
+ T("short","If you are unsure, it is better to leave a blank than to write an answer.",false,"Never leave a blank: a sensible answer may earn a mark."),
+ M("long","Which sentence follows the best pattern for a longer answer?",["The tempo is fast (Allegro) from the start, which creates urgency for the chase.","The music is fast and exciting.","I like the tempo.","There are lots of instruments."],"Feature, where, effect."),
+ M("mistakes","Which is a common mistake?",["Writing about melody when the question asks about harmony","Using bar numbers","Naming a cadence","Underlining key words in the question"],"Answer the element in the question.")
+]
+};
+
+/* Matching sets: {id, area, tp, title, l, r, pairs} */
+const MATCH=[
+ {id:"mforms",area:"a1",tp:"forms",title:"Forms to patterns",l:"Form",r:"Pattern",pairs:[["Binary","AB"],["Ternary","ABA"],["Rondo","ABACA"],["Strophic","AAA"],["Theme and variations","A A1 A2 A3"],["32-bar song form","AABA"]]},
+ {id:"mdev",area:"a1",tp:"devices",title:"Devices to meanings",l:"Device",r:"Meaning",pairs:[["Sequence","Repeated at a higher or lower pitch in the same part"],["Imitation","Copied in another part"],["Ostinato","A short pattern repeated many times"],["Pedal","A long held bass note under changing chords"],["Anacrusis","An up-beat before the first strong beat"],["Alberti bass","Broken chords: low, high, middle, high"]]},
+ {id:"mcad",area:"a1",tp:"chords",title:"Cadences to chords",l:"Cadence",r:"Chords",pairs:[["Perfect","V to I"],["Plagal","IV to I"],["Imperfect","Ends on V"],["Interrupted","V to vi"]]},
+ {id:"mbach",area:"bach",tp:"bstruct",title:"Badinerie facts",l:"Element",r:"Badinerie",pairs:[["Form","Binary (AABB)"],["Home key","B minor"],["End of section A","F sharp minor"],["Metre","2/4 simple duple"],["Texture","Homophonic"],["Tempo","Allegro (not marked)"]]},
+ {id:"mtex",area:"a2",tp:"tex",title:"Textures to descriptions",l:"Texture",r:"Description",pairs:[["Monophonic","One melodic line"],["Homophonic","Parts moving together in chords"],["Polyphonic","Several independent lines"],["Unison","Everyone on the same notes"],["Descant","A decorative higher line"],["Round","A short vocal canon"]]},
+ {id:"mens",area:"a2",tp:"chamber",title:"Groups to numbers",l:"Name",r:"Performers",pairs:[["Duet","2"],["Trio","3"],["Quartet","4"],["Quintet","5"],["Sextet","6"],["Octet","8"]]},
+ {id:"mfam",area:"a3",tp:"finst",title:"Instruments to families",l:"Instrument",r:"Family",pairs:[["Oboe","Woodwind"],["French horn","Brass"],["Viola","Strings"],["Xylophone","Tuned percussion"],["Snare drum","Untuned percussion"],["Harpsichord","Keyboard"]]},
+ {id:"mtech",area:"a3",tp:"ftech",title:"Techniques to meanings",l:"Technique",r:"Meaning",pairs:[["Pizzicato","Plucking the strings"],["Arco","Using the bow"],["Tremolo","Rapid repeated notes, trembling effect"],["Double stopping","Two strings at once"],["Glissando","A rapid slide"],["Muted","Sound softened with a mute"]]},
+ {id:"mpop",area:"a4",tp:"tech",title:"Pop techniques to meanings",l:"Term",r:"Meaning",pairs:[["Panning","Moving sound between speakers"],["Reverb","Many reflections, sounds resonant"],["Sample","Recorded section reused"],["Falsetto","Male voice above normal range"],["Melismatic","Several notes per syllable"],["Power chord","Root and 5th, no 3rd"]]},
+ {id:"mtoto",area:"toto",tp:"tstruct",title:"Africa sections to score bars, first time each is heard (verse 2, chorus 2 and link 2 repeat earlier bars; chorus 3 ends with bars 83 to 92)",l:"Section",r:"Score bars",pairs:[["Intro","1 to 4"],["Verse 1","5 to 39"],["Chorus 1","40 to 57"],["Link 1","58 to 65"],["Instrumental","66 to 82"],["Outro","93 to 96"]]},
+ {id:"mtotof",area:"toto",tp:"tharm",title:"Africa facts",l:"Element",r:"Africa",pairs:[["Riff a","A, G♯m, C♯m"],["Chorus chords","vi, IV, I, V"],["Chorus key","A major"],["Metre","2/2"],["Genre","Soft rock"],["Riff b","Pentatonic"]]},
+ {id:"mtempo",area:"el",tp:"rhythm",title:"Tempo markings",l:"Marking",r:"Meaning",pairs:[["Lento","Slow"],["Andante","Walking pace"],["Allegretto","Fairly quick"],["Allegro","Quick and lively"],["Presto","Faster than allegro"],["Accelerando","Gradually faster"]]},
+ {id:"mint",area:"el",tp:"melody",title:"Intervals to semitones",l:"Interval",r:"Semitones",pairs:[["Semitone","1"],["Major 2nd","2"],["Major 3rd","4"],["Perfect 4th","5"],["Perfect 5th","7"],["Octave","12"]]},
+ {id:"mdyn",area:"el",tp:"dyn",title:"Dynamics",l:"Sign",r:"Meaning",pairs:[["pp","Softer than piano"],["mp","Moderately soft"],["mf","Moderately loud"],["ff","Louder than forte"],["sfz","Sudden accent"],["dim.","Gradually quieter"]]}
+];
+
+/* Written exam practice: {id, area, kind, q, marks, model, extract?} */
+const EXAM=[
+ {id:"x1",area:"el",kind:"Short answer",q:"What does Allegretto mean?",marks:1,model:"Fairly quick (a little slower than Allegro)."},
+ {id:"x2",area:"el",kind:"Short answer",q:"Name the cadence formed by chords IV to I.",marks:1,model:"Plagal cadence."},
+ {id:"x3",area:"el",kind:"Short answer",q:"State the meaning of 6/8.",marks:2,model:"Compound duple time: two dotted-crotchet beats in a bar (each beat divides into three quavers)."},
+ {id:"x4",area:"a2",kind:"Short answer",q:"Name the four instruments of a string quartet.",marks:2,model:"Two violins, viola and cello."},
+ {id:"x5",area:"a1",kind:"Short answer",q:"Give two features that show an extract comes from the Baroque period.",marks:2,model:"Any two: harpsichord or basso continuo; ornaments such as trills; terraced dynamics; small, mostly string orchestra; sequences and imitation."},
+ {id:"x6",area:"el",kind:"Terminology",q:"Explain the difference between a tie and a slur.",marks:2,model:"A tie joins two notes of the same pitch into one longer sound. A slur joins notes of different pitch and tells the player to play them smoothly (legato)."},
+ {id:"x7",area:"a1",kind:"Terminology",q:"Explain the difference between sequence and imitation.",marks:2,model:"Sequence: an idea is repeated in the same part at a higher or lower pitch. Imitation: an idea is copied by a different part."},
+ {id:"x8",area:"a3",kind:"Terminology",q:"What is a leitmotif? Give an example.",marks:2,model:"A recurring musical idea linked to a character, object or place, such as Darth Vader’s theme in Star Wars."},
+ {id:"x9",area:"a4",kind:"Terminology",q:"Explain the terms syllabic and melismatic.",marks:2,model:"Syllabic: one note per syllable. Melismatic: one syllable sung over several notes."},
+ {id:"x10",area:"bach",kind:"Set work",q:"Badinerie: describe the structure and tonality of section A.",marks:3,model:"Section A is 16 bars long and is repeated. It begins in B minor (the tonic), passes through A major and ends in F sharp minor (the dominant minor) with a perfect cadence."},
+ {id:"x11",area:"bach",kind:"Set work",q:"Badinerie: describe how Bach uses melody.",marks:4,model:"The melody is built on two motifs, X and Y, both starting with an anacrusis. Motif X is entirely disjunct, while motif Y mixes disjunct and conjunct movement. Bach uses Baroque ornaments such as trills and appoggiaturas, and extends ideas with sequences. The flute melody moves in fast quavers and semiquavers."},
+ {id:"x12",area:"bach",kind:"Set work",q:"Badinerie: describe the texture and the role of each instrument.",marks:4,model:"The texture is homophonic, melody and accompaniment. The flute has the main melody, with the cello providing a busy bass line that also carries the main material; violin 1 sometimes joins the melodic material. Violin 2 and viola fill in the harmony with less busy lines. The harpsichord reads the cello line and fills in chords, forming the basso continuo with the cello."},
+ {id:"x13",area:"bach",kind:"Set work",q:"Badinerie: give two features of the harmony.",marks:2,model:"Any two: diatonic; root position and inverted chords; dominant 7th (V7) chords; a Neapolitan sixth; perfect and imperfect cadences; both sections end with a perfect cadence."},
+ {id:"x14",area:"toto",kind:"Set work",q:"Africa: describe the harmony and tonality of the chorus.",marks:3,model:"The chorus is in A major (the rest of the song is mostly in B major). It uses the chord pattern vi, IV, I, V (F sharp minor, D, A, E). The harmony is diatonic and the chords change about once per bar."},
+ {id:"x15",area:"toto",kind:"Set work",q:"Africa: describe the rhythm and metre.",marks:3,model:"The song is in 2/2 (split common time), simple duple with two minim beats per bar. Both riffs use ostinato rhythms built almost entirely from quavers, with constant syncopation. The vocal rhythm follows the natural rhythm of the lyrics."},
+ {id:"x16",area:"toto",kind:"Set work",q:"Africa: list the order of sections in the song.",marks:3,model:"Intro, verse 1, chorus 1, link 1, verse 2, chorus 2, link 2, instrumental, chorus 3, outro. Verse 2, chorus 2 and link 2 repeat earlier score bars; chorus 3 is extended, ending with bars 83 to 92."},
+ {id:"x17",area:"toto",kind:"Set work",q:"Africa: describe riff a and riff b.",marks:3,model:"Riff a uses a three-chord pattern, A, G sharp minor, C sharp minor, and is heard in the intro, verses, links, instrumental and outro. Riff b uses the pentatonic scale (heard through E major). Both are ostinato patterns in syncopated quavers."},
+ {id:"x18",area:"a3",kind:"Comparison",q:"Describe four differences between the two extracts.",marks:4,extract:"Extract A: a slow string theme in a minor key, played legato and quietly (p), with a homophonic texture and sustained notes.\nExtract B: a fast brass fanfare in a major key, played loudly (f) with accents, over a busy texture with snare drum and syncopated rhythms.",model:"Any four, each comparing both: A is slow, B is fast. A is in a minor key, B is in a major key. A is played by strings, B by brass and percussion. A is quiet (p), B is loud (f). A is legato, B uses accents. A has a homophonic texture with sustained notes, B has a busier texture with syncopated rhythms."},
+ {id:"x19",area:"a4",kind:"Comparison",q:"Describe four differences between the two versions of the song.",marks:4,extract:"Version A: a cappella vocal group, close harmony, homophonic, gentle tempo, soft dynamics.\nVersion B: rock band with distorted electric guitar, bass and drum kit, fast driving rhythms, loud dynamics, solo male singer with backing vocals.",model:"Any four: A has voices only (a cappella), B has a rock band. A uses close vocal harmony throughout, B has a solo lead singer with backing vocals. A is gentle in tempo, B is fast with driving rhythms. A is soft, B is loud. B uses distortion on the guitar; A uses no technology or effects. A is homophonic voices; B is melody and accompaniment."},
+ {id:"x20",area:"a1",kind:"Comparison",q:"Describe four differences between the two extracts.",marks:4,extract:"Extract A: harpsichord and small string group, terraced dynamics, ornaments, constant semiquaver movement.\nExtract B: large orchestra, wide range of dynamics with long crescendos, lyrical melody, chromatic harmony, rubato.",model:"Any four: A uses harpsichord and small strings, B a large orchestra. A has terraced dynamics, B gradual crescendos and a wide dynamic range. A has ornamented melody, B a lyrical melody. A keeps a steady pulse in semiquavers, B uses rubato. A is diatonic, B uses chromatic harmony. A is Baroque, B is Romantic."},
+ {id:"x21",area:"a3",kind:"Longer answer",q:"Explain how this music is appropriate for a chase scene in a film. In your answer refer to musical elements and the purpose and intention of the music.",marks:10,extract:"Extract: fast tempo; low string ostinato in semiquavers; brass stabs and accents; dissonant chords; snare drum and timpani; sudden crescendo near the end; minor key; melody in short disjunct fragments.",model:"The fast tempo creates urgency from the start, matching the speed of the chase. A low string ostinato in semiquavers repeats under the action, giving a driving, relentless feel that suggests the characters cannot escape. Short brass stabs and accents add sudden jolts, like near misses or obstacles. The harmony uses dissonant chords, which create tension and keep the audience on edge, and the minor key adds a sense of danger. The melody is broken into short, disjunct fragments rather than a long tune, so the music sounds restless and fragmented, mirroring quick cuts between shots. Snare drum and timpani add rhythmic energy and weight. The sudden crescendo near the end builds excitement towards a climax, perhaps a crash or capture. Together these features support the purpose of the music: to raise tension, show speed and danger, and keep the audience engaged with the action on screen."},
+ {id:"x22",area:"bach",kind:"Longer answer",q:"Explain how Badinerie shows features of Baroque music. Refer to instrumentation, melody, texture, harmony and dynamics.",marks:6,model:"Badinerie uses a small Baroque orchestra of strings with a flute soloist, plus harpsichord, which reads the cello line and fills in chords to form the basso continuo. The melody is decorated with Baroque ornaments such as trills and appoggiaturas, and Bach uses sequences to develop his two motifs. The texture is homophonic, with the flute and cello carrying most of the material. The harmony is diatonic with perfect and imperfect cadences, and the music modulates to the dominant minor and other related keys, typical of Baroque binary form. No dynamics are marked, and some performers use terraced dynamics, a Baroque feature."},
+ {id:"x23",area:"toto",kind:"Longer answer",q:"Explain how Toto create contrast between the verses and choruses of Africa.",marks:6,model:"The verses are mostly in B major, while the choruses move to A major, giving the chorus a new tonal colour. The verses are built over riff a (A, G sharp minor, C sharp minor), whereas the choruses use a different chord pattern, vi, IV, I, V (F sharp minor, D, A, E). The dynamics rise from mostly mezzo forte in the verses to forte in the choruses, making the chorus stand out. The vocal melody is mostly conjunct and covers a wide range. The texture stays homophonic, but the change of key, chords and dynamics marks the chorus as the high point of each section."}
+];
+
+/* ===== Notation questions (drawn as SVG) and listening questions (generated audio) ===== */
+const TREBLE=[["E",0],["G",2],["B",4],["D",6],["F",8],["F",1],["A",3],["C",5],["E",7],["C",-2],["D",-1],["G",9]];
+const BASS=[["G",0],["B",2],["D",4],["F",6],["A",8],["A",1],["C",3],["E",5],["G",7]];
+const NOTA=[];
+TREBLE.forEach(([n,s])=>NOTA.push({tp:"notation",q:"Name this note (treble clef).",draw:{clef:"treble",items:[{t:"note",step:s,dur:4}]},o:[n].concat(["A","B","C","D","E","F","G"].filter(x=>x!==n).sort(()=>Math.random()-.5).slice(0,3)),ex:s===-2?"Middle C sits on a ledger line below the treble stave.":"Treble clef lines: E G B D F. Spaces: F A C E."}));
+BASS.forEach(([n,s])=>NOTA.push({tp:"notation",q:"Name this note (bass clef).",draw:{clef:"bass",items:[{t:"note",step:s,dur:4}]},o:[n].concat(["A","B","C","D","E","F","G"].filter(x=>x!==n).sort(()=>Math.random()-.5).slice(0,3)),ex:"Bass clef lines: G B D F A. Spaces: A C E G."}));
+[["Semibreve",16,0,"4 beats"],["Minim",8,0,"2 beats"],["Crotchet",4,0,"1 beat"],["Quaver",2,0,"½ beat"],["Semiquaver",1,0,"¼ beat"]].forEach(([n,d,dot,b])=>NOTA.push({tp:"notation",q:"What is the name of this note?",draw:{items:[{t:"note",step:3,dur:d,dot}]},o:[n].concat(["Semibreve","Minim","Crotchet","Quaver","Semiquaver"].filter(x=>x!==n).slice(0,3)),ex:"A "+n.toLowerCase()+" lasts "+b+" (measured in crotchet beats)."}));
+[["3 beats",8,1,"A dotted minim: 2 + 1 = 3 beats."],["1½ beats",4,1,"A dotted crotchet: 1 + ½ = 1½ beats."],["2 beats",8,0,"A minim lasts 2 beats."]].forEach(([a,d,dot,ex])=>NOTA.push({tp:"notation",q:"How many crotchet beats does this note last?",draw:{items:[{t:"note",step:3,dur:d,dot}]},o:[a].concat(["1 beat","1½ beats","2 beats","3 beats","4 beats"].filter(x=>x!==a).slice(0,3)),ex}));
+[["Semibreve rest",16,"It hangs below the 4th line."],["Minim rest",8,"It sits on top of the middle line."],["Crotchet rest",4,"A zig-zag shape worth 1 beat."],["Quaver rest",2,"Worth ½ beat."]].forEach(([n,d,ex])=>NOTA.push({tp:"notation",q:"Which rest is this?",draw:{items:[{t:"rest",dur:d}]},o:[n].concat(["Semibreve rest","Minim rest","Crotchet rest","Quaver rest"].filter(x=>x!==n)),ex}));
+[[2,4,"Simple duple: two crotchet beats"],[3,4,"Simple triple: three crotchet beats"],[4,4,"Simple quadruple: four crotchet beats"],[6,8,"Compound duple: two dotted-crotchet beats"],[9,8,"Compound triple: three dotted-crotchet beats"],[12,8,"Compound quadruple: four dotted-crotchet beats"],[5,4,"Irregular: five crotchet beats"]].forEach(([a,b,ans])=>NOTA.push({tp:"notation",q:"What does this time signature mean?",draw:{clef:"treble",time:[a,b],items:[]},o:[ans].concat(["Simple duple: two crotchet beats","Simple triple: three crotchet beats","Simple quadruple: four crotchet beats","Compound duple: two dotted-crotchet beats","Compound triple: three dotted-crotchet beats","Compound quadruple: four dotted-crotchet beats","Irregular: five crotchet beats"].filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,3)),ex:"Top number: how many beats. Bottom number 4: crotchet beats. 6, 9 and 12 over 8: compound time with dotted-crotchet beats."}));
+[["#",1,"G major"],["#",2,"D major"],["#",3,"A major"],["#",4,"E major"],["b",1,"F major"],["b",2,"B♭ major"],["b",3,"E♭ major"],["b",4,"A♭ major"]].forEach(([t,n,k])=>NOTA.push({tp:"notation",q:"Which major key has this key signature?",draw:{clef:"treble",key:{type:t,n},items:[]},o:[k].concat(["G major","D major","A major","E major","F major","B♭ major","E♭ major","A♭ major"].filter(x=>x!==k).sort(()=>Math.random()-.5).slice(0,3)),ex:t==="#"?"Order of sharps: F C G D. One sharp G, two D, three A, four E.":"Order of flats: B E A D. One flat F, two B♭, three E♭, four A♭."}));
+[["Staccato: play short and detached","stac"],["Accent: emphasise the note","acc"],["Pause: hold the note longer","ferm"],["Tie: hold for the value of both notes","tie"],["Slur: play the notes smoothly","slur"],["Crescendo: gradually louder","cresc"],["Diminuendo: gradually quieter","dim"]].forEach(([ans,kind])=>NOTA.push({tp:"notation",q:"What does the marked sign tell the performer?",draw:{items:[{t:"sym",kind}]},o:[ans].concat(["Staccato: play short and detached","Accent: emphasise the note","Pause: hold the note longer","Tie: hold for the value of both notes","Slur: play the notes smoothly","Crescendo: gradually louder","Diminuendo: gradually quieter"].filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,3)),ex:"Tie: same pitch. Slur: different pitches."}));
+[["Sharp: raises the note by a semitone","#"],["Flat: lowers the note by a semitone","b"],["Natural: cancels a sharp or flat","n"]].forEach(([ans,a])=>NOTA.push({tp:"notation",q:"What does the sign before this note do?",draw:{clef:"treble",items:[{t:"note",step:3,dur:4,acc:a}]},o:[ans].concat(["Sharp: raises the note by a semitone","Flat: lowers the note by a semitone","Natural: cancels a sharp or flat","Accent: play it louder"].filter(x=>x!==ans)),ex:"Sharp ♯ up a semitone, flat ♭ down a semitone, natural ♮ cancels."}));
+
+/* Listening: play(ctx) builds the sound. Notes as MIDI numbers (60 = middle C). */
+const LISTEN=[
+ {tp:"harm",q:"Is this a major or a minor chord? (One chord shows the chord type, not the key of a whole piece.)",o:["Major chord","Minor chord"],a:0,snd:{chord:[60,64,67],dur:1.8},ex:"A major chord sounds bright: root, major 3rd, perfect 5th."},
+ {tp:"harm",q:"Is this a major or a minor chord? (One chord shows the chord type, not the key of a whole piece.)",o:["Major chord","Minor chord"],a:1,snd:{chord:[60,63,67],dur:1.8},ex:"A minor chord has a lower (minor) 3rd and sounds darker."},
+ {tp:"harm",q:"This melody ends on its home chord. Is it in a major or a minor key?",o:["Major key","Minor key"],a:1,snd:{mel:[57,60,64,62,60,59,57],len:.36,end:[45,57,60,64]},ex:"It circles around A and ends on an A minor chord (A, C, E): a minor key."},
+ {tp:"harm",q:"This melody ends on its home chord. Is it in a major or a minor key?",o:["Major key","Minor key"],a:0,snd:{mel:[60,64,67,65,64,62,60],len:.36,end:[48,60,64,67]},ex:"It circles around C and ends on a C major chord (C, E, G): a major key."},
+ {tp:"melody",q:"Does this scale ascend or descend?",o:["Ascending","Descending"],a:0,snd:{mel:[60,62,64,65,67,69,71,72],len:.28},ex:"The pitch rises: ascending."},
+ {tp:"melody",q:"Does this scale ascend or descend?",o:["Ascending","Descending"],a:1,snd:{mel:[72,71,69,67,65,64,62,60],len:.28},ex:"The pitch falls: descending."},
+ {tp:"melody",q:"Does this melody move mostly by step or by leap?",o:["Conjunct (by step)","Disjunct (by leap)"],a:0,snd:{mel:[64,65,67,65,64,62,64,65,64],len:.3},ex:"Neighbouring notes: conjunct."},
+ {tp:"melody",q:"Does this melody move mostly by step or by leap?",o:["Conjunct (by step)","Disjunct (by leap)"],a:1,snd:{mel:[60,67,64,72,62,69,65,74],len:.3},ex:"Wide jumps between notes: disjunct."},
+ {tp:"dyn",q:"How are these notes played?",o:["Staccato (short and detached)","Legato (smooth and joined)"],a:0,snd:{mel:[67,67,69,71,72,71,69,67],len:.3,stac:1},ex:"Short gaps between notes: staccato."},
+ {tp:"dyn",q:"How are these notes played?",o:["Staccato (short and detached)","Legato (smooth and joined)"],a:1,snd:{mel:[67,67,69,71,72,71,69,67],len:.3},ex:"Notes joined smoothly: legato."},
+ {tp:"dyn",q:"What happens to the dynamics?",o:["Crescendo","Diminuendo","Stays the same"],a:0,snd:{mel:[64,64,64,64,64,64,64,64,64,64],len:.22,ramp:1},ex:"Gradually getting louder: crescendo."},
+ {tp:"dyn",q:"What happens to the dynamics?",o:["Crescendo","Diminuendo","Stays the same"],a:1,snd:{mel:[64,64,64,64,64,64,64,64,64,64],len:.22,ramp:-1},ex:"Gradually getting quieter: diminuendo."},
+ {tp:"harm",q:"Which cadence ends this phrase?",o:["Perfect (V to I)","Imperfect (ending on V)"],a:0,snd:{chords:[[48,60,64,67],[53,57,60,65],[48,60,64,67],[43,55,59,62,67],[48,60,64,67]],len:.9,last:1.6},ex:"The phrase starts on C major (I) to set the key, then ends V (G) to I (C): it sounds finished."},
+ {tp:"harm",q:"Which cadence ends this phrase?",o:["Perfect (V to I)","Imperfect (ending on V)"],a:1,snd:{chords:[[48,60,64,67],[53,57,60,65],[43,55,59,62,67],[48,60,64,67],[43,55,59,62,67]],len:.9,last:1.6},ex:"The phrase starts on C major (I) to set the key, then ends on G (V): it sounds unfinished."},
+ {tp:"melody",q:"Name this interval.",o:["Perfect 5th","Major 3rd","Octave","Semitone"],a:0,snd:{mel:[60,67],len:.7},ex:"C up to G: a perfect 5th (7 semitones)."},
+ {tp:"melody",q:"Name this interval.",o:["Perfect 5th","Major 3rd","Octave","Semitone"],a:2,snd:{mel:[60,72],len:.7},ex:"C up to the next C: an octave."},
+ {tp:"melody",q:"Name this interval.",o:["Perfect 5th","Major 3rd","Octave","Semitone"],a:1,snd:{mel:[60,64],len:.7},ex:"C up to E: a major 3rd (4 semitones)."},
+ {tp:"melody",q:"Name this interval.",o:["Perfect 5th","Major 3rd","Octave","Semitone"],a:3,snd:{mel:[64,65],len:.7},ex:"E up to F: a semitone, the smallest interval on the piano."},
+ {tp:"rhythm",q:"How many beats are in each bar? Listen for the stronger click. (A simplified demonstration of metre, not a musical extract.)",o:["Two (duple)","Three (triple)","Four (quadruple)"],a:1,snd:{click:[1,0,0,1,0,0,1,0,0,1,0,0],len:.42},ex:"Strong, weak, weak: triple time."},
+ {tp:"rhythm",q:"How many beats are in each bar? Listen for the stronger click. (A simplified demonstration of metre, not a musical extract.)",o:["Two (duple)","Three (triple)","Four (quadruple)"],a:0,snd:{click:[1,0,1,0,1,0,1,0,1,0],len:.42},ex:"Strong, weak: duple time."},
+ {tp:"rhythm",q:"How many beats are in each bar? Listen for the stronger click. (A simplified demonstration of metre, not a musical extract.)",o:["Two (duple)","Three (triple)","Four (quadruple)"],a:2,snd:{click:[1,0,0,0,1,0,0,0,1,0,0,0],len:.38},ex:"Strong, weak, weak, weak: quadruple time."}
+];
+
+(function(){
+"use strict";
+/* ============ utilities ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/♯/g,"#").replace(/♭/g,"b").replace(/[^a-z0-9#' -]/g,"").replace(/-/g," ").replace(/\s+/g," ").trim();
+const AREA={};AREAS.forEach(a=>AREA[a.id]=a);
+const TOPIC={};Object.entries(NOTES).forEach(([a,l])=>l.forEach(t=>TOPIC[t.id]={id:t.id,area:a,title:t.title}));
+
+/* ============ question pool ============ */
+const QS=[];
+Object.entries(QB).forEach(([area,list])=>list.forEach((q,i)=>{const hard=q.tp[0]==="*";QS.push(Object.assign({},q,{id:area+"-"+i,area,tp:q.tp.replace("*",""),hard}));}));
+MATCH.forEach(m=>QS.push({id:m.id,k:"match",area:m.area,tp:m.tp,q:m.title,m}));
+NOTA.forEach((q,i)=>QS.push(Object.assign({},q,{id:"nt-"+i,k:"nota",area:"el"})));
+LISTEN.forEach((q,i)=>QS.push(Object.assign({},q,{id:"au-"+i,k:"listen",area:"el"})));
+EXAM.forEach(x=>x.tp=x.kind);
+const KIND_LABEL={mcq:"Multiple choice",tf:"True or false",gap:"Gap fill",match:"Matching",nota:"Notation",listen:"Listening"};
+
+/* ============ state ============ */
+const KEY="gcse-music-c3-v1";
+let S={q:{},fc:{},read:{},ex:{},large:false,area:"all"};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object"&&r.q)S=Object.assign(S,r);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}updateBar();}
+function record(id,ok){const r=S.q[id]||(S.q[id]={n:0,c:0,l:0});r.n++;if(ok)r.c++;r.l=ok?1:0;save();}
+
+/* ============ header ============ */
+function updateBar(){const t=QS.length,d=QS.filter(q=>S.q[q.id]&&S.q[q.id].c>0).length,pc=Math.round(d/t*100);
+ $("#pbar").style.width=(d/t*100)+"%";$("#plabel").textContent=pc+"%  ·  "+d+" of "+t+" questions right";$("#pbar").parentNode.setAttribute("aria-valuenow",pc);}
+$("#home").textContent="GCSE Music · Appraising";$("#home").onclick=()=>go("home");
+const lg=$("#large");const setLarge=()=>{document.body.classList.toggle("large",!!S.large);lg.classList.toggle("on",!!S.large);};setLarge();
+lg.onclick=()=>{S.large=!S.large;save();setLarge();};
+$("#prog").onclick=()=>go("progress");
+
+/* ============ routing ============ */
+let view=["home"];
+function go(...v){view=v;render();window.scrollTo(0,0);}
+function render(){const m=$("#main");const [n,a,b]=view;stopAudio();
+ ({home:vHome,learn:vLearn,note:vNote,deck:vDeck,practise:vPractise,test:vTest,exam:vExam,progress:vProgress}[n]||vHome)(m,a,b);}
+const back=(l,fn)=>{const b=document.createElement("button");b.className="crumb";b.textContent="← "+l;b.onclick=fn;return b;};
+function head(m,crumb,fn,title,lead){m.innerHTML="";m.appendChild(back(crumb,fn));const h=document.createElement("div");h.innerHTML="<h1>"+esc(title)+"</h1>"+(lead?"<p class='lead'>"+esc(lead)+"</p>":"");m.appendChild(h);const body=document.createElement("div");m.appendChild(body);return body;}
+const inArea=(x,a)=>a==="all"||x.area===a;
+function areaChips(cur,onPick,withAll){return "<div class='tabs' role='group' aria-label='Choose a topic area'>"+(withAll!==false?"<button class='tab"+(cur==="all"?" on":"")+"' data-area='all' aria-pressed='"+(cur==="all")+"'>All topics</button>":"")+AREAS.map(a=>"<button class='tab"+(cur===a.id?" on":"")+"' data-area='"+a.id+"' aria-pressed='"+(cur===a.id)+"'>"+esc(a.title)+"</button>").join("")+"</div>";}
+function bindChips(el,fn){el.querySelectorAll("[data-area]").forEach(b=>b.onclick=()=>fn(b.dataset.area));}
+const miniBar=(d,t,label)=>"<div class='mini'><i style='width:"+(t?Math.min(100,d/t*100):0)+"%'></i></div><div class='mini-l'>"+(label||d+" of "+t)+"</div>";
+
+/* ============ stats ============ */
+function stats(list){let att=0,ans=0,cor=0,right=0;list.forEach(q=>{const r=S.q[q.id];if(r){att++;ans+=r.n;cor+=r.c;if(r.c)right++;}});return {att,ans,cor,right,acc:ans?Math.round(cor/ans*100):null,total:list.length};}
+function weakTopics(){const by={};QS.forEach(q=>{const r=S.q[q.id];if(!r)return;const k=q.area+"|"+q.tp;const o=by[k]||(by[k]={area:q.area,tp:q.tp,n:0,c:0,wrongNow:0});o.n+=r.n;o.c+=r.c;if(!r.l)o.wrongNow++;});
+ return Object.values(by).map(o=>Object.assign(o,{acc:Math.round(o.c/o.n*100)})).filter(o=>(o.n>=2&&o.acc<70)||o.wrongNow>=2).sort((a,b)=>a.acc-b.acc);}
+const topicName=(tp,area)=>(TOPIC[tp]&&TOPIC[tp].title)||tp;
+
+/* ============ home ============ */
+function vHome(m){
+ const st=stats(QS),wk=weakTopics().slice(0,3),area=S.area||"all";
+ let h="<h1>GCSE Music: Appraising</h1><p class='lead'>Eduqas GCSE Music, Component 3. Revise the four Areas of Study, the two set works, musical elements and notation, then test yourself.</p>";
+ h+="<div class='card'><div class='lab'>Your exam</div><ul class='plain'><li>Listening exam, 40% of the GCSE (96 marks)</li><li>Eight questions, two on each Area of Study, about 1 hour 15 minutes</li><li>Question 1 is on Bach’s Badinerie; Question 7 is on Toto’s Africa</li><li>Multiple-choice, short-answer, notation and extended-response tasks; the other six questions use unfamiliar extracts in the styles you have studied</li></ul></div>";
+ h+="<div class='card soft'><div class='row'><div><div class='lab'>So far</div><div>"+(st.att?st.att+" questions tried · "+st.acc+"% accuracy":"Nothing tried yet. Start with Learn or go straight to Practise.")+"</div>"+(wk.length?"<div class='quiet' style='margin-top:4px'>Worth another look: "+wk.map(w=>esc(topicName(w.tp))).join(", ")+"</div>":"")+"</div><button class='btn2 right' id='toprog'>See progress</button></div></div>";
+ h+="<h2 style='margin-top:24px'>Choose an area</h2>"+areaChips(area)+"<p class='quiet' style='margin-top:-6px'>"+(area==="all"?"Everything is included.":esc(AREA[area].sub))+"</p>";
+ const pool=QS.filter(q=>inArea(q,area)),ps=stats(pool);
+ h+="<div class='grid' style='margin-top:10px'>";
+ h+="<button class='tile' data-go='learn'><div class='t'><span class='step-n'>1</span>Learn</div><div class='s'>Short revision notes and flashcards</div>"+miniBar(learnDone(area),learnTotal(area),learnDone(area)+" of "+learnTotal(area)+" notes and cards")+"</button>";
+ h+="<button class='tile' data-go='practise'><div class='t'><span class='step-n'>2</span>Practise</div><div class='s'>Interactive questions with feedback</div>"+miniBar(ps.right,ps.total,ps.right+" of "+ps.total+" answered correctly")+"</button>";
+ h+="<button class='tile' data-go='test'><div class='t'><span class='step-n'>3</span>Test yourself</div><div class='s'>12 mixed questions, score at the end</div>"+miniBar(0,1,(S.lastTest?"Last test: "+S.lastTest:"No test taken yet"))+"</button>";
+ h+="<button class='tile' data-go='exam'><div class='t'><span class='step-n'>4</span>Exam practice</div><div class='s'>Written questions with model answers</div>"+miniBar(Object.keys(S.ex).length,EXAM.length,Object.keys(S.ex).length+" of "+EXAM.length+" tried")+"</button>";
+ h+="</div><div class='foot'>Progress is saved only in this browser on this device.</div>";
+ m.innerHTML=h;
+ bindChips(m,a=>{S.area=a;save();vHome(m);});
+ m.querySelector("#toprog").onclick=()=>go("progress");
+ m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go,S.area||"all"));
+}
+const learnUnits=a=>{const u=[];AREAS.forEach(ar=>{if(a!=="all"&&ar.id!==a)return;NOTES[ar.id].forEach(t=>u.push("n:"+t.id));FLASH[ar.id].forEach((c,i)=>u.push("f:"+ar.id+":"+i));});return u;};
+const learnTotal=a=>learnUnits(a).length;
+const learnDone=a=>learnUnits(a).filter(u=>u[0]==="n"?S.read[u.slice(2)]:S.fc[u.slice(2)]).length;
+
+/* ============ learn ============ */
+function vLearn(m,area){
+ area=area||"all";
+ const body=head(m,"Home",()=>go("home"),"Learn","Read a short set of notes, then turn the flashcards. Notes you have opened are ticked.");
+ let h=areaChips(area);
+ AREAS.filter(a=>area==="all"||a.id===area).forEach(a=>{
+  h+="<h2 style='margin-top:22px'>"+esc(a.title)+"</h2><div class='grid'>";
+  NOTES[a.id].forEach(t=>h+="<button class='tile' data-note='"+a.id+"|"+t.id+"'><div class='t'>"+(S.read[t.id]?"<span class='tick'>✓</span> ":"")+esc(t.title)+"</div><div class='s'>Revision notes</div></button>");
+  const known=FLASH[a.id].filter((c,i)=>S.fc[a.id+":"+i]).length;
+  h+="<button class='tile' data-deck='"+a.id+"'><div class='t'>Flashcards</div><div class='s'>"+FLASH[a.id].length+" cards</div>"+miniBar(known,FLASH[a.id].length,known+" of "+FLASH[a.id].length+" known")+"</button></div>";});
+ body.innerHTML=h;
+ bindChips(body,a=>go("learn",a));
+ body.querySelectorAll("[data-note]").forEach(b=>b.onclick=()=>{const [a,t]=b.dataset.note.split("|");go("note",a,t);});
+ body.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>go("deck",b.dataset.deck));
+}
+function cell(c){c=String(c);if(c.indexOf("@n:")===0)return noteIcon(c.slice(3));return esc(c);}
+function blockHtml(b){let h="";
+ if(b.h)h+="<h3 style='margin-top:14px'>"+esc(b.h)+"</h3>";
+ if(b.t)h+="<p>"+esc(b.t)+"</p>";
+ if(b.list)h+="<ul class='plain'>"+b.list.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+ if(b.table)h+="<div class='tw'><table class='nt'><thead><tr>"+b.table[0].map(c=>"<th>"+cell(c)+"</th>").join("")+"</tr></thead><tbody>"+b.table.slice(1).map(r=>"<tr>"+r.map(c=>"<td>"+cell(c)+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>";
+ if(b.tip)h+="<div class='intent'><div class='lab'>Exam tip</div>"+esc(b.tip)+"</div>";
+ return h;}
+function vNote(m,area,tid){
+ const list=NOTES[area]||[],i=list.findIndex(t=>t.id===tid);if(i<0)return go("learn",area);const t=list[i];
+ S.read[t.id]=1;save();
+ const body=head(m,"Learn: "+AREA[area].title,()=>go("learn",area),t.title,AREA[area].title);
+ const qn=QS.filter(q=>q.area===area&&q.tp===t.id).length;
+ body.innerHTML="<div class='card'>"+t.blocks.map(blockHtml).join("")+"</div><div class='row'>"+(i>0?"<button class='btn2' id='prev'>← "+esc(list[i-1].title)+"</button>":"")+(qn?"<button class='btn2' id='pr'>Practise this topic ("+qn+")</button>":"")+(i<list.length-1?"<button class='btn right' id='next'>"+esc(list[i+1].title)+" →</button>":"<button class='btn right' id='deck'>Flashcards →</button>")+"</div>";
+ const p=body.querySelector("#prev");if(p)p.onclick=()=>go("note",area,list[i-1].id);
+ const n=body.querySelector("#next");if(n)n.onclick=()=>go("note",area,list[i+1].id);
+ const d=body.querySelector("#deck");if(d)d.onclick=()=>go("deck",area);
+ const pr=body.querySelector("#pr");if(pr)pr.onclick=()=>go("practise",area,"tp:"+t.id);
+}
+function vDeck(m,area){
+ const cards=FLASH[area];if(!cards)return go("learn");
+ const body=head(m,"Learn: "+AREA[area].title,()=>go("learn",area),"Flashcards: "+AREA[area].title,"Say the answer in your head, then turn the card. Cards you mark ‘Not yet’ come back later in the round.");
+ const key=i=>area+":"+i;
+ let queue=cards.map((_,i)=>i).filter(i=>!S.fc[key(i)]);if(!queue.length)queue=shuffle(cards.map((_,i)=>i));else queue=shuffle(queue);
+ const show=()=>{const known=cards.filter((c,i)=>S.fc[key(i)]).length;
+  if(!queue.length){body.innerHTML="<div class='card end'><h2>Round complete</h2><p>"+known+" of "+cards.length+" cards known.</p><div class='row' style='justify-content:center'><button class='btn2' id='again'>Go through all again</button><button class='btn' id='onw'>Practise questions</button></div></div>";
+   body.querySelector("#again").onclick=()=>{queue=shuffle(cards.map((_,i)=>i));show();};body.querySelector("#onw").onclick=()=>go("practise",area);return;}
+  const i=queue[0],c=cards[i];
+  body.innerHTML="<div class='qcount'>"+known+" of "+cards.length+" known · "+queue.length+" left in this round</div><div class='fc' id='fc' tabindex='0' role='button' aria-label='Flashcard. Press to turn.'><div class='fc-in'><div class='fc-face'><div class='big'>"+esc(c[0])+"</div><div class='fc-hint'>Click or press Enter to turn</div></div><div class='fc-face fc-back'><div>"+esc(c[1])+"</div></div></div></div><div class='row' id='fbtn'><button class='btn2' id='flip'>Turn card</button></div>";
+  const fc=body.querySelector("#fc"),fb=body.querySelector("#fbtn");
+  const flip=()=>{fc.classList.toggle("flip");if(fc.classList.contains("flip")&&!fb.dataset.k){fb.dataset.k=1;fb.innerHTML="<button class='btn2' id='notyet'>Not yet</button><button class='btn' id='got'>Got it</button>";
+   fb.querySelector("#got").onclick=()=>{S.fc[key(i)]=1;save();queue.shift();show();};fb.querySelector("#notyet").onclick=()=>{delete S.fc[key(i)];save();queue.push(queue.shift());show();};fb.querySelector("#got").focus();}};
+  fc.onclick=flip;fc.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}};body.querySelector("#flip").onclick=flip;
+  setTimeout(()=>{const fs=[...fc.querySelectorAll(".fc-face")];fs.forEach(f=>f.style.position="relative");const hh=Math.max(200,...fs.map(f=>f.scrollHeight));fs.forEach(f=>f.style.position="");fc.querySelector(".fc-in").style.minHeight=hh+"px";},0);};
+ show();
+}
+
+/* ============ question widgets ============ */
+/* each renderer: (el, q, mode, done(ok, info)) ; mode "practise" gives feedback, "test" records silently */
+function renderQ(el,q,mode,done){
+ const lab="<div class='lab'>"+esc(KIND_LABEL[q.k])+" · "+esc(AREA[q.area].title)+(q.hard?" · Challenge":"")+"</div>";
+ if(q.k==="mcq"||q.k==="nota"||q.k==="listen"||q.k==="tf"){
+  let opts,ans;
+  if(q.k==="tf"){opts=["True","False"];ans=q.a?0:1;}
+  else if(q.k==="listen"){opts=q.o;ans=q.a;}
+  else{const o=shuffle(q.o.map((t,i)=>({t,i})));opts=o.map(x=>x.t);ans=o.findIndex(x=>x.i===0);}
+  let pre="";
+  if(q.k==="nota")pre="<div class='nota'>"+stave(q.draw)+"</div>";
+  if(q.k==="listen")pre="<div class='row' style='margin:6px 0 4px'><button class='btn2' id='play'>▶ Play sound</button><span class='quiet' id='aunote'></span></div>";
+  el.innerHTML=lab+"<p style='font-size:1.05em;margin-top:4px'>"+esc(q.q)+"</p>"+pre+"<div class='opts'>"+opts.map((o,i)=>"<button class='opt' data-i='"+i+"'>"+esc(o)+"</button>").join("")+"</div><div class='fbw'></div>";
+  if(q.k==="listen"){const pb=el.querySelector("#play");pb.onclick=()=>{if(!playSound(q.snd))el.querySelector("#aunote").textContent="Sound is not available in this browser. You can skip this question.";else pb.textContent="▶ Play again";};}
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===ans;
+   if(mode==="test"){el.querySelectorAll(".opt").forEach(x=>{x.disabled=true;x.classList.toggle("sel",x===b);});done(ok,{given:opts[i],right:opts[ans]});return;}
+   el.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===ans)x.classList.add("ok");});if(!ok)b.classList.add("no");
+   el.querySelector(".fbw").innerHTML="<div class='fb "+(ok?"ok":"no")+"'>"+(ok?"Correct. ":"Not quite. The answer is <b>"+esc(opts[ans])+"</b>. ")+esc(q.ex||"")+"</div>";done(ok);});
+  return;}
+ if(q.k==="gap"){
+  const parts=q.q.split("___"),answers=q.a.split("|");
+  el.innerHTML=lab+"<p class='quiet' style='margin:4px 0 6px'>Type the missing word or words.</p><div class='gapline'>"+esc(parts[0])+"<input id='gi' autocomplete='off' autocapitalize='off' spellcheck='false' aria-label='Missing word'>"+esc(parts[1]||"")+"</div><div class='row' style='margin-top:12px'><button class='btn' id='chk'>"+(mode==="test"?"Submit":"Check")+"</button>"+(mode==="test"?"":"<button class='btn2' id='hint'>First letter</button><button class='btn2' id='show' style='display:none'>Show answer</button>")+"</div><div class='fbw'></div>";
+  const gi=el.querySelector("#gi"),fb=el.querySelector(".fbw");let tries=0,fin=false;setTimeout(()=>gi.focus(),0);
+  const isRight=v=>answers.some(a=>norm(a)===norm(v)||norm(a).replace(/^(a|an|the) /,"")===norm(v).replace(/^(a|an|the) /,""));
+  const finish=ok=>{fin=true;gi.disabled=true;gi.classList.add(ok?"ok":"no");el.querySelectorAll(".row button").forEach(b=>b.style.display="none");
+   fb.innerHTML="<div class='fb "+(ok?"ok":"info")+"'>"+(ok?"Correct: ":"The answer is: ")+"<b>"+esc(answers[0])+"</b>. "+esc(q.ex||"")+"</div>";done(ok&&tries===0);};
+  const check=()=>{if(fin)return;const v=gi.value;if(!v.trim()){fb.innerHTML="<div class='fb info'>Type an answer first.</div>";return;}
+   if(mode==="test"){fin=true;gi.disabled=true;el.querySelector("#chk").style.display="none";done(isRight(v),{given:v,right:answers[0]});return;}
+   if(isRight(v))finish(true);else{tries++;gi.classList.add("no");setTimeout(()=>gi.classList.remove("no"),700);fb.innerHTML="<div class='fb no'>Not quite. Check the spelling and try again.</div>";if(tries>=2)el.querySelector("#show").style.display="";}};
+  el.querySelector("#chk").onclick=check;gi.onkeydown=e=>{if(e.key==="Enter")check();};
+  if(mode!=="test"){el.querySelector("#hint").onclick=()=>{fb.innerHTML="<div class='fb info'>It begins with <b>"+esc(answers[0].charAt(0).toUpperCase())+"</b>.</div>";};el.querySelector("#show").onclick=()=>finish(false);}
+  return;}
+ if(q.k==="match"){
+  const pairs=q.m.pairs,R=shuffle(pairs.map((p,i)=>({i,t:p[1]})));let mistakes=0,matched=0,sel=null;
+  el.innerHTML=lab+"<p style='margin-top:4px'>"+esc(q.m.title)+": click an item on the left (“"+esc(q.m.l)+"”), then its partner on the right (“"+esc(q.m.r)+"”).</p><div class='mgrid'><div class='mcol'>"+pairs.map((p,i)=>"<button class='mi' data-l='"+i+"'>"+esc(p[0])+"</button>").join("")+"</div><div class='mcol'>"+R.map(x=>"<button class='mi' data-r='"+x.i+"'>"+esc(x.t)+"</button>").join("")+"</div></div><div class='fbw'></div>";
+  const fb=el.querySelector(".fbw"),lb=[...el.querySelectorAll("[data-l]")],rb=[...el.querySelectorAll("[data-r]")];
+  lb.forEach(b=>b.onclick=()=>{lb.forEach(x=>x.classList.remove("sel"));sel=b;b.classList.add("sel");});
+  rb.forEach(b=>b.onclick=()=>{if(!sel){fb.innerHTML="<div class='fb info'>Choose an item on the left first.</div>";return;}
+   if(pairs[+sel.dataset.l][1]===pairs[+b.dataset.r][1]){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true;});matched++;sel=null;fb.innerHTML="";
+    if(matched===pairs.length){fb.innerHTML="<div class='fb ok'>All matched"+(mistakes?" ("+mistakes+" wrong "+(mistakes===1?"try":"tries")+" on the way).":" first time.")+"</div>";done(mistakes===0);}}
+   else{mistakes++;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),650);fb.innerHTML="<div class='fb no'>Not a match. Try another.</div>";}});
+ }
+}
+
+/* ============ practise ============ */
+function vPractise(m,area,filter){
+ area=area||"all";filter=filter||"all";
+ const body=head(m,"Home",()=>go("home"),"Practise","Pick an area and a question type. Questions you have not tried, or got wrong last time, come first.");
+ let pool=QS.filter(q=>inArea(q,area));
+ if(filter.indexOf("tp:")===0)pool=pool.filter(q=>q.tp===filter.slice(3));
+ else if(filter!=="all")pool=pool.filter(q=>q.k===filter);
+ const kinds=["all"].concat(Object.keys(KIND_LABEL).filter(k=>QS.some(q=>q.k===k&&inArea(q,area))));
+ const st=stats(pool);
+ let h=areaChips(area)+"<div class='tabs' role='group' aria-label='Question type'>"+kinds.map(k=>"<button class='tab"+(filter===k?" on":"")+"' data-kind='"+k+"' aria-pressed='"+(filter===k)+"'>"+(k==="all"?"All types":KIND_LABEL[k])+"</button>").join("")+"</div>";
+ if(filter.indexOf("tp:")===0)h+="<p class='quiet'>Topic: <b>"+esc(topicName(filter.slice(3)))+"</b> <button class='crumb' id='clr' style='margin:0 0 0 6px;text-decoration:underline'>show all</button></p>";
+ h+="<div class='card soft'><div class='row'><div>"+pool.length+" questions here · "+st.right+" answered correctly"+(st.acc!==null?" · "+st.acc+"% accuracy":"")+"</div><button class='btn right' id='go' "+(pool.length?"":"disabled")+">Start a round of "+Math.min(10,pool.length)+"</button></div></div><div id='qa' class='qwrap'></div>";
+ body.innerHTML=h;
+ bindChips(body,a=>go("practise",a,filter.indexOf("tp:")===0?"all":filter));
+ body.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>go("practise",area,b.dataset.kind));
+ const clr=body.querySelector("#clr");if(clr)clr.onclick=()=>go("practise",area,"all");
+ body.querySelector("#go").onclick=()=>{
+  const fresh=shuffle(pool.filter(q=>!S.q[q.id])),wrong=shuffle(pool.filter(q=>S.q[q.id]&&!S.q[q.id].l)),rest=shuffle(pool.filter(q=>S.q[q.id]&&S.q[q.id].l));
+  const round=fresh.concat(wrong,rest).slice(0,10);runRound(body.querySelector("#qa"),round,()=>go("practise",area,filter));
+  body.querySelector(".card.soft").style.display="none";};
+}
+function runRound(qa,round,onEnd){
+ let i=0,score=0;const res=[];
+ const show=()=>{
+  if(i>=round.length){qa.innerHTML="<div class='card end'><h2>Round complete</h2><p>"+score+" of "+round.length+" right first time.</p>"+(score<round.length?"<p class='quiet'>Missed: "+[...new Set(res.filter(r=>!r.ok).map(r=>topicName(r.q.tp)))].map(esc).join(", ")+"</p>":"")+"<div class='row' style='justify-content:center'><button class='btn' id='more'>Another round</button></div></div>";qa.querySelector("#more").onclick=onEnd;return;}
+  const q=round[i];
+  qa.innerHTML="<div class='qcount'>"+(i+1)+" of "+round.length+"</div><div class='dots'>"+round.map((_,j)=>"<i class='"+(j===i?"c":j<i?"d":"")+"'></i>").join("")+"</div><div class='card' id='qc'></div><div class='row'><button class='btn2' id='skip'>Skip</button><button class='btn right' id='nq' disabled>Next</button></div>";
+  const nq=qa.querySelector("#nq");
+  renderQ(qa.querySelector("#qc"),q,"practise",ok=>{record(q.id,ok);if(ok)score++;res.push({q,ok});nq.disabled=false;qa.querySelector("#skip").style.display="none";nq.focus();});
+  qa.querySelector("#skip").onclick=()=>{i++;show();};nq.onclick=()=>{i++;show();};};
+ show();
+}
+
+/* ============ test ============ */
+function vTest(m,area){
+ area=area||"all";
+ const body=head(m,"Home",()=>go("home"),"Test yourself","12 mixed questions. You won’t see whether you are right until the end.");
+ const pool=QS.filter(q=>inArea(q,area)&&q.k!=="match"&&q.k!=="listen");
+ body.innerHTML=areaChips(area)+"<div class='card soft'><div class='row'><div>"+(area==="all"?"Questions from every area.":"Questions from "+esc(AREA[area].title)+".")+" "+pool.length+" in the pool.</div><button class='btn right' id='go'>Start the test</button></div></div><div id='qa' class='qwrap'></div>";
+ bindChips(body,a=>go("test",a));
+ body.querySelector("#go").onclick=()=>{
+  let picks;
+  if(area==="all"){const by={};shuffle(pool).forEach(q=>(by[q.area]=by[q.area]||[]).push(q));picks=[];let k=0;const ar=shuffle(Object.keys(by));while(picks.length<12&&k<200){const a=ar[k%ar.length];if(by[a].length)picks.push(by[a].shift());k++;}}
+  else picks=shuffle(pool).slice(0,12);
+  body.querySelector(".card.soft").style.display="none";body.querySelector(".tabs").style.display="none";
+  runTest(body.querySelector("#qa"),picks,area);};
+}
+function runTest(qa,picks,area){
+ let i=0;const res=[];
+ const show=()=>{
+  if(i>=picks.length)return endTest();
+  const q=picks[i];
+  qa.innerHTML="<div class='qcount'>Question "+(i+1)+" of "+picks.length+"</div><div class='dots'>"+picks.map((_,j)=>"<i class='"+(j===i?"c":j<i?"d":"")+"'></i>").join("")+"</div><div class='card' id='qc'></div><div class='row'><button class='btn right' id='nq' disabled>"+(i===picks.length-1?"Finish":"Next")+"</button></div>";
+  const nq=qa.querySelector("#nq");
+  renderQ(qa.querySelector("#qc"),q,"test",(ok,info)=>{res[i]={q,ok,info};nq.disabled=false;nq.focus();});
+  nq.onclick=()=>{const r=res[i];record(r.q.id,r.ok);i++;show();};};
+ const endTest=()=>{
+  const sc=res.filter(r=>r.ok).length,pc=Math.round(sc/res.length*100);
+  S.lastTest=sc+" of "+res.length+" ("+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})+")";save();
+  const msg=pc>=85?"Excellent. You know this material well; try another area or the exam practice questions.":pc>=65?"Good work. Look at the topics below, then try again.":pc>=40?"A fair start. Revise the notes for the topics below and practise them before testing again.":"Go back to Learn for the topics below, then practise them before your next test.";
+  const missTopics=[...new Set(res.filter(r=>!r.ok).map(r=>r.q.area+"|"+r.q.tp))];
+  let h="<div class='card end'><h2>"+sc+" out of "+res.length+"</h2><p>"+esc(msg)+"</p>"+(missTopics.length?"<p class='quiet'>Revise: "+missTopics.map(k=>{const [a,t]=k.split("|");return "<button class='crumb' style='margin:0 6px;text-decoration:underline' data-rev='"+a+"|"+t+"'>"+esc(topicName(t))+"</button>";}).join("")+"</p>":"")+"<div class='row' style='justify-content:center'><button class='btn' id='again'>New test</button><button class='btn2' id='hm'>Home</button></div></div><h2>Review your answers</h2>";
+  res.forEach((r,j)=>{const q=r.q;h+="<div class='card'><div class='lab'>"+(j+1)+" · "+(r.ok?"<span style='color:var(--sage-d)'>Correct</span>":"<span style='color:#7d4d3a'>Incorrect</span>")+" · "+esc(AREA[q.area].title)+"</div>"+(q.k==="nota"?"<div class='nota sm'>"+stave(q.draw)+"</div>":"")+"<p style='margin:4px 0'>"+esc(q.k==="gap"?q.q.replace("___","_____"):q.q)+"</p><p class='quiet' style='margin:0'>Your answer: "+esc(r.info.given)+(r.ok?"":" · Correct answer: <b>"+esc(r.info.right)+"</b>")+"</p>"+(q.ex?"<p class='quiet' style='margin:4px 0 0'>"+esc(q.ex)+"</p>":"")+"</div>";});
+  qa.innerHTML=h;window.scrollTo(0,0);
+  qa.querySelector("#again").onclick=()=>go("test",area);qa.querySelector("#hm").onclick=()=>go("home");
+  qa.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{const [a,t]=b.dataset.rev.split("|");if(TOPIC[t])go("note",TOPIC[t].area,t);else go("learn",a);});};
+ show();
+}
+
+/* ============ exam practice ============ */
+function vExam(m,area,kind){
+ area=area||"all";kind=kind||"all";
+ const body=head(m,"Home",()=>go("home"),"Exam practice","Write your answer, then reveal the model answer and compare. Mark yourself honestly: the model shows the kind of detail that earns marks.");
+ const kinds=["all","Short answer","Terminology","Set work","Comparison","Longer answer"];
+ let list=EXAM.filter(x=>(area==="all"||x.area===area)&&(kind==="all"||x.kind===kind));
+ let h="<div class='card'><div class='lab'>About Component 3</div><p style='margin:0'>The Eduqas Component 3 exam is worth 40% of the GCSE, has eight questions and lasts about 1 hour 15 minutes. In every answer, identify the musical feature, use the correct term and explain its effect.</p></div>";
+ h+=areaChips(area)+"<div class='tabs' role='group' aria-label='Question type'>"+kinds.map(k=>"<button class='tab"+(kind===k?" on":"")+"' data-kind='"+esc(k)+"'>"+(k==="all"?"All types":esc(k))+"</button>").join("")+"</div>";
+ if(!list.length)h+="<p class='quiet'>No written questions for this choice. Try another area or type.</p>";
+ list.forEach(x=>{const r=S.ex[x.id];
+  h+="<div class='card' data-x='"+x.id+"'><div class='lab'>"+esc(x.kind)+" · "+esc(AREA[x.area].title)+(r?" · your mark: "+esc(r):"")+"</div><p style='margin:4px 0 8px'><b>"+esc(x.q)+"</b> <span class='quiet'>["+x.marks+" mark"+(x.marks>1?"s":"")+"]</span></p>"+(x.extract?"<div class='extract'>"+x.extract.split("\n").map(esc).join("<br>")+"</div>":"")+"<textarea aria-label='Your answer' placeholder='Write your answer here'>"+esc((S.exAns||{})[x.id]||"")+"</textarea><div class='row' style='margin-top:8px'><button class='btn2' data-show>Show model answer</button></div><div class='model' hidden><div class='intent'><div class='lab'>Model answer</div>"+esc(x.model)+"</div><div class='row'><span class='quiet'>How did you do?</span><button class='btn2' data-self='Got it'>Got it</button><button class='btn2' data-self='Partly'>Partly</button><button class='btn2' data-self='Not yet'>Not yet</button></div></div></div>";});
+ body.innerHTML=h;
+ bindChips(body,a=>go("exam",a,kind));
+ body.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>go("exam",area,b.dataset.kind));
+ body.querySelectorAll("[data-x]").forEach(c=>{const id=c.dataset.x;
+  c.querySelector("textarea").oninput=e=>{S.exAns=S.exAns||{};S.exAns[id]=e.target.value.slice(0,5000);save();};
+  c.querySelector("[data-show]").onclick=e=>{c.querySelector(".model").hidden=false;e.target.style.display="none";};
+  c.querySelectorAll("[data-self]").forEach(b=>b.onclick=()=>{S.ex[id]=b.dataset.self;save();c.querySelectorAll("[data-self]").forEach(x=>x.classList.toggle("on",x===b));c.querySelector(".lab").textContent=EXAM.find(x=>x.id===id).kind+" · "+AREA[EXAM.find(x=>x.id===id).area].title+" · your mark: "+b.dataset.self;});
+  if(S.ex[id])c.querySelectorAll("[data-self]").forEach(x=>x.classList.toggle("on",x.dataset.self===S.ex[id]));});
+}
+
+/* ============ progress ============ */
+function vProgress(m){
+ const body=head(m,"Home",()=>go("home"),"Your progress","Saved automatically in this browser.");
+ const st=stats(QS),wk=weakTopics();
+ let h="<div class='stats'><div class='stat'><div class='n'>"+st.att+"</div><div class='l'>Questions attempted<br><span class='quiet'>of "+st.total+"</span></div></div><div class='stat'><div class='n'>"+st.cor+"</div><div class='l'>Correct answers<br><span class='quiet'>from "+st.ans+" answers given</span></div></div><div class='stat'><div class='n'>"+(st.acc===null?"–":st.acc+"%")+"</div><div class='l'>Overall accuracy</div></div><div class='stat'><div class='n'>"+learnDone("all")+"</div><div class='l'>Notes read and cards known<br><span class='quiet'>of "+learnTotal("all")+"</span></div></div></div>";
+ h+="<h2 style='margin-top:24px'>By area</h2><div class='card'>";
+ AREAS.forEach(a=>{const s=stats(QS.filter(q=>q.area===a.id));h+="<div class='prow'><div class='pn'>"+esc(a.title)+"</div><div class='pb'>"+miniBar(s.right,s.total,s.right+" of "+s.total+" answered correctly"+(s.acc!==null?" · "+s.acc+"% accuracy":""))+"</div><button class='btn2' data-pa='"+a.id+"'>Practise</button></div>";});
+ h+="</div><h2 style='margin-top:24px'>Topics needing more practice</h2>";
+ if(!wk.length)h+="<p class='quiet'>"+(st.att?"Nothing stands out yet. Topics appear here when accuracy drops below 70% or you get two questions wrong in a row.":"Answer some questions first.")+"</p>";
+ else h+="<div class='card'>"+wk.slice(0,10).map(w=>"<div class='prow'><div class='pn'>"+esc(topicName(w.tp))+"<div class='quiet'>"+esc(AREA[w.area].title)+" · "+w.acc+"% accuracy</div></div><div class='row'>"+(TOPIC[w.tp]?"<button class='btn2' data-note='"+w.area+"|"+w.tp+"'>Read notes</button>":"")+"<button class='btn' data-pt='"+w.area+"|"+w.tp+"'>Practise</button></div></div>").join("")+"</div>";
+ const exn=Object.values(S.ex);h+="<h2 style='margin-top:24px'>Exam practice</h2><p>"+exn.length+" of "+EXAM.length+" written questions self-marked: "+["Got it","Partly","Not yet"].map(k=>exn.filter(x=>x===k).length+" "+k.toLowerCase()).join(", ")+".</p>";
+ h+="<div class='foot'><button class='btn2' id='reset'>Reset all progress</button> <span id='rmsg' class='quiet'></span></div>";
+ body.innerHTML=h;
+ body.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>go("practise",b.dataset.pa));
+ body.querySelectorAll("[data-note]").forEach(b=>b.onclick=()=>{const [a,t]=b.dataset.note.split("|");go("note",a,t);});
+ body.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{const [a,t]=b.dataset.pt.split("|");go("practise",a,"tp:"+t);});
+ const rb=body.querySelector("#reset");rb.onclick=()=>{if(!rb.dataset.c){rb.dataset.c=1;rb.textContent="Click again to confirm: this deletes all progress";return;}S={q:{},fc:{},read:{},ex:{},large:S.large,area:"all"};save();vProgress(m);};
+}
+
+/* ============ notation drawing (SVG) ============ */
+const Y=step=>70-step*5;
+function head_(cx,cy,dur){const hollow=dur>=8;if(dur>=16)return "<ellipse cx='"+cx+"' cy='"+cy+"' rx='7.4' ry='4.8' transform='rotate(-15 "+cx+" "+cy+")' fill='#fff' stroke='#2D2B28' stroke-width='2.4'/>";
+ return "<ellipse cx='"+cx+"' cy='"+cy+"' rx='6.3' ry='4.4' transform='rotate(-20 "+cx+" "+cy+")' fill='"+(hollow?"#fff":"#2D2B28")+"' stroke='#2D2B28' stroke-width='"+(hollow?1.8:1)+"'/>";}
+function noteSvg(x,step,dur,dot,acc){
+ const cy=Y(step);let s="";
+ for(let l=-2;l>=step;l-=2)s+="<line x1='"+(x-11)+"' x2='"+(x+11)+"' y1='"+Y(l)+"' y2='"+Y(l)+"' stroke='#2D2B28' stroke-width='1.3'/>";
+ for(let l=10;l<=step;l+=2)s+="<line x1='"+(x-11)+"' x2='"+(x+11)+"' y1='"+Y(l)+"' y2='"+Y(l)+"' stroke='#2D2B28' stroke-width='1.3'/>";
+ if(acc)s+=accSvg(acc,x-20,cy);
+ s+=head_(x,cy,dur);
+ if(dur<16){const up=step<4,sx=up?x+5.6:x-5.6,y2=up?cy-34:cy+34;s+="<line x1='"+sx+"' x2='"+sx+"' y1='"+cy+"' y2='"+y2+"' stroke='#2D2B28' stroke-width='1.5'/>";
+  const flags=dur===2?1:dur===1?2:0;for(let f=0;f<flags;f++){const fy=up?y2+f*8:y2-f*8;s+=up?"<path d='M"+sx+" "+fy+" c1 7 11 10 9 21' fill='none' stroke='#2D2B28' stroke-width='2.2'/>":"<path d='M"+sx+" "+fy+" c1 -7 11 -10 9 -21' fill='none' stroke='#2D2B28' stroke-width='2.2'/>";}}
+ if(dot)s+="<circle cx='"+(x+12)+"' cy='"+(step%2===0?cy-4:cy)+"' r='2.2' fill='#2D2B28'/>";
+ return s;}
+function accSvg(a,x,y){
+ if(a==="#")return "<g stroke='#2D2B28' fill='none'><line x1='"+(x-2)+"' x2='"+(x-2)+"' y1='"+(y-9)+"' y2='"+(y+10)+"' stroke-width='1.3'/><line x1='"+(x+2.5)+"' x2='"+(x+2.5)+"' y1='"+(y-10)+"' y2='"+(y+9)+"' stroke-width='1.3'/><line x1='"+(x-5)+"' x2='"+(x+5.5)+"' y1='"+(y-2)+"' y2='"+(y-5)+"' stroke-width='2.8'/><line x1='"+(x-5)+"' x2='"+(x+5.5)+"' y1='"+(y+5)+"' y2='"+(y+2)+"' stroke-width='2.8'/></g>";
+ if(a==="b")return "<g stroke='#2D2B28' fill='none' stroke-width='1.6'><line x1='"+(x-3)+"' x2='"+(x-3)+"' y1='"+(y-16)+"' y2='"+(y+4)+"'/><path d='M"+(x-3)+" "+(y+4)+" C"+(x+7)+" "+(y-1)+" "+(x+6)+" "+(y-8)+" "+(x-3)+" "+(y-3)+"' stroke-width='2'/></g>";
+ return "<g stroke='#2D2B28' fill='none'><line x1='"+(x-3)+"' x2='"+(x-3)+"' y1='"+(y-11)+"' y2='"+(y+5)+"' stroke-width='1.3'/><line x1='"+(x+3)+"' x2='"+(x+3)+"' y1='"+(y-5)+"' y2='"+(y+11)+"' stroke-width='1.3'/><line x1='"+(x-3)+"' x2='"+(x+3)+"' y1='"+(y-2)+"' y2='"+(y-4)+"' stroke-width='2.6'/><line x1='"+(x-3)+"' x2='"+(x+3)+"' y1='"+(y+4)+"' y2='"+(y+2)+"' stroke-width='2.6'/></g>";}
+function restSvg(x,dur){
+ if(dur===16)return "<rect x='"+(x-7)+"' y='40' width='14' height='5' fill='#2D2B28'/>";
+ if(dur===8)return "<rect x='"+(x-7)+"' y='45' width='14' height='5' fill='#2D2B28'/>";
+ if(dur===4)return "<path d='M"+(x-3)+" 35 L"+(x+4)+" 44 L"+(x-2)+" 51 L"+(x+5)+" 59 C"+(x-3)+" 55 "+(x-5)+" 62 "+(x+1)+" 67' fill='none' stroke='#2D2B28' stroke-width='2.8' stroke-linejoin='round'/>";
+ return "<circle cx='"+(x-3)+"' cy='45' r='3' fill='#2D2B28'/><path d='M"+(x-3)+" 46 C"+(x+1)+" 49 "+(x+4)+" 47 "+(x+6)+" 43 L"+(x-1)+" 64' fill='none' stroke='#2D2B28' stroke-width='1.8'/>";}
+function trebleClef(x){return "<path d='M"+(x+9)+" 88 C"+(x+3)+" 90 "+(x+1)+" 84 "+(x+5)+" 82 C"+(x+9)+" 81 "+(x+10)+" 87 "+(x+7)+" 88 M"+(x+9)+" 88 C"+(x+13)+" 86 "+(x+11)+" 70 "+(x+10)+" 50 C"+(x+9)+" 34 "+(x+12)+" 20 "+(x+16)+" 18 C"+(x+20)+" 22 "+(x+18)+" 34 "+(x+3)+" 50 C"+(x-4)+" 58 "+(x)+" 72 "+(x+11)+" 72 C"+(x+20)+" 72 "+(x+22)+" 60 "+(x+13)+" 56 C"+(x+6)+" 54 "+(x+3)+" 62 "+(x+8)+" 66' fill='none' stroke='#2D2B28' stroke-width='2.3' stroke-linecap='round'/>";}
+function bassClef(x){return "<circle cx='"+(x+5)+"' cy='41' r='3.8' fill='#2D2B28'/><path d='M"+(x+2)+" 40 C"+(x+3)+" 30 "+(x+22)+" 28 "+(x+23)+" 41 C"+(x+24)+" 55 "+(x+12)+" 66 "+(x+2)+" 72' fill='none' stroke='#2D2B28' stroke-width='2.6' stroke-linecap='round'/><circle cx='"+(x+29)+"' cy='35' r='2.2' fill='#2D2B28'/><circle cx='"+(x+29)+"' cy='45' r='2.2' fill='#2D2B28'/>";}
+function stave(d){
+ let x=10,s="";const parts=[];
+ if(d.clef==="treble"){parts.push(trebleClef(x));x+=34;}
+ if(d.clef==="bass"){parts.push(bassClef(x));x+=40;}
+ if(d.key){const pos=d.key.type==="#"?[8,5,9,6]:[4,7,3,6];for(let i=0;i<d.key.n;i++){parts.push(accSvg(d.key.type,x+6,Y(pos[i])));x+=11;}x+=8;}
+ if(d.time){parts.push("<text x='"+(x+9)+"' y='49' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='26'>"+d.time[0]+"</text><text x='"+(x+9)+"' y='69' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='26'>"+d.time[1]+"</text>");x+=28;}
+ x+=20;
+ d.items.forEach(it=>{
+  if(it.t==="note"){parts.push(noteSvg(x+10,it.step,it.dur,it.dot,it.acc));x+=50;}
+  if(it.t==="rest"){parts.push(restSvg(x+10,it.dur));x+=50;}
+  if(it.t==="sym"){const k=it.kind;const mark=(c)=>"<g stroke='#B07A63' fill='none' stroke-width='1.4' stroke-dasharray='3 2'>"+c+"</g>";
+   if(k==="stac"){parts.push(noteSvg(x+10,2,4)+"<circle cx='"+(x+10)+"' cy='"+(Y(2)+11)+"' r='2.3' fill='#2D2B28'/>"+mark("<circle cx='"+(x+10)+"' cy='"+(Y(2)+11)+"' r='8'/>"));x+=50;}
+   if(k==="acc"){parts.push(noteSvg(x+10,2,4)+"<path d='M"+(x+3)+" "+(Y(2)+9)+" L"+(x+17)+" "+(Y(2)+13)+" L"+(x+3)+" "+(Y(2)+17)+"' fill='none' stroke='#2D2B28' stroke-width='1.8'/>"+mark("<circle cx='"+(x+10)+"' cy='"+(Y(2)+13)+"' r='11'/>"));x+=50;}
+   if(k==="ferm"){parts.push(noteSvg(x+10,2,8)+"<path d='M"+(x+1)+" 22 A9 9 0 0 1 "+(x+19)+" 22' fill='none' stroke='#2D2B28' stroke-width='2.2'/><circle cx='"+(x+10)+"' cy='19' r='2' fill='#2D2B28'/>"+mark("<circle cx='"+(x+10)+"' cy='18' r='12'/>"));x+=50;}
+   if(k==="tie"||k==="slur"){const s2=k==="tie"?3:6;parts.push(noteSvg(x+10,3,4)+noteSvg(x+55,s2,4)+"<path d='M"+(x+12)+" "+(Y(3)+9)+" Q"+(x+33)+" "+(Y(Math.min(3,s2))+22)+" "+(x+53)+" "+(Y(s2)+9)+"' fill='none' stroke='#2D2B28' stroke-width='1.8'/>"+mark("<ellipse cx='"+(x+33)+"' cy='"+(Y(3)+16)+"' rx='28' ry='10'/>"));x+=90;}
+   if(k==="cresc"||k==="dim"){parts.push(noteSvg(x+10,2,4)+noteSvg(x+45,2,4)+noteSvg(x+80,2,4)+(k==="cresc"?"<path d='M"+(x+5)+" 92 L"+(x+85)+" 86 M"+(x+5)+" 92 L"+(x+85)+" 98' stroke='#2D2B28' stroke-width='1.6' fill='none'/>":"<path d='M"+(x+5)+" 86 L"+(x+85)+" 92 M"+(x+5)+" 98 L"+(x+85)+" 92' stroke='#2D2B28' stroke-width='1.6' fill='none'/>")+mark("<rect x='"+(x)+"' y='81' width='92' height='22' rx='6'/>"));x+=110;}
+  }});
+ x+=10;const W=Math.max(x,140);
+ s="<svg viewBox='0 0 "+W+" 108' width='"+(W*1.25)+"' height='135' role='img' aria-label='Music notation'>";
+ for(let i=0;i<5;i++)s+="<line x1='4' x2='"+(W-4)+"' y1='"+(30+i*10)+"' y2='"+(30+i*10)+"' stroke='#6B675F' stroke-width='1'/>";
+ return s+parts.join("")+"</svg>";
+}
+function noteIcon(name){const dur={semibreve:16,minim:8,crotchet:4,quaver:2,semiquaver:1}[name]||4;return "<svg viewBox='0 0 30 60' width='22' height='44' aria-label='"+esc(name)+"'><g transform='translate(0,-30)'>"+noteSvg(12,1,dur).replace(/Y\(/g,"")+"</g></svg>";}
+
+/* ============ generated audio ============ */
+let AC=null,live=[];
+function stopAudio(){live.forEach(n=>{try{n.stop();}catch(e){}});live=[];}
+function playSound(snd){
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return false;}
+ if(!AC)return false;if(AC.state==="suspended")AC.resume();stopAudio();
+ const t0=AC.currentTime+.06,f=m=>440*Math.pow(2,(m-69)/12);
+ const tone=(m,start,dur,gain,type)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||"triangle";o.frequency.value=f(m);
+  g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(gain,start+.02);g.gain.setValueAtTime(gain,start+Math.max(.03,dur-.06));g.gain.linearRampToValueAtTime(0,start+dur);o.connect(g).connect(AC.destination);o.start(start);o.stop(start+dur+.02);live.push(o);};
+ if(snd.chord)snd.chord.forEach(m=>tone(m,t0,snd.dur,.16));
+ if(snd.chords)snd.chords.forEach((c,i)=>{const last=i===snd.chords.length-1;c.forEach(m=>tone(m,t0+i*snd.len,last&&snd.last?snd.last:snd.len*.95,.11));});
+ if(snd.mel)snd.mel.forEach((m,i)=>{const n=snd.mel.length;let g=.26;if(snd.ramp)g=snd.ramp>0?.03+.33*i/(n-1):.36-.33*i/(n-1);tone(m,t0+i*snd.len,snd.stac?snd.len*.35:snd.len*.98,g);});
+ if(snd.end){const st=t0+snd.mel.length*snd.len+.1;snd.end.forEach(m=>tone(m,st,1.6,.12));}
+ if(snd.click)snd.click.forEach((s,i)=>tone(s?84:79,t0+i*snd.len,.07,s?.42:.12,"square"));
+ return true;
+}
+
+/* expose for testing */
+window.__MUS={QS,stats,weakTopics,stave,go,S:()=>S};
+updateBar();render();
+})();
+
+</script>
+</body>
+</html>
